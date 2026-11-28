@@ -87,7 +87,7 @@ public sealed partial class GameSimulator
                 if (!effects.IsDefaultOrEmpty)
                     for (var pass = 0; pass < times; pass++)
                         yield return new(new(entity.Id, entity.Controller, Subject: rule.IsEnchantment ? entity.Id : null,
-                            DeathPosition: position, CapturedMinion: rule.CapturedMinion), entity.PlayOrder!.Value, effects);
+                            DeathPosition: position, CapturedMinion: rule.CapturedMinion, DeathrattleAttack: _rules.EffectiveAttack(_state, entity)), entity.PlayOrder!.Value, effects);
             }
         }
 
@@ -189,7 +189,7 @@ public sealed partial class GameSimulator
                 var index = ChooseIndex(candidates.Count);
                 var death = candidates[index];
                 candidates.RemoveAt(index);
-                if (Summon(player, death.CardId, position: null) is EntityId id)
+                if (Summon(player, death.CardId, position: null, printedStats: death.PrintedStats) is EntityId id)
                 {
                     summoned.Add(id);
                     _events.Add(new(SimulationEventKind.Resurrected, player, death.Entity, id));

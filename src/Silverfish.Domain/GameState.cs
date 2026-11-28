@@ -40,6 +40,8 @@ public sealed record PlayerState(PlayerId Id, EntityId Hero, int Mana = 0, int M
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public int SpellsCastThisGame { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public int JadeGolemCount { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public string? HealingDealsDamageThisTurn { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public ImmutableArray<SpellCastReward>? SpellCastRewardsThisTurn { get; init; }
@@ -406,7 +408,7 @@ public sealed class GameState
             players = players.SetItem(player.Id, player with { Corpses = checked(player.Corpses.GetValueOrDefault() + 1) });
         }
         return new(players, Entities, _locations, ActivePlayer, Turn, NextEntity, NextPlayOrder, Outcome, Winner,
-            MinionDeaths.Add(new(minion.Id, minion.CardId, minion.Controller, Turn)), RandomState, PendingPlayChoice, PendingChoice);
+            MinionDeaths.Add(new(minion.Id, minion.CardId, minion.Controller, Turn) { PrintedStats = minion.PrintedStats }), RandomState, PendingPlayChoice, PendingChoice);
     }
 
     internal GameState SetRandomState(ulong randomState) => new(Players, Entities, _locations, ActivePlayer, Turn,
@@ -471,6 +473,8 @@ public sealed class GameState
             !players.ContainsKey(entity.Owner) || !players.ContainsKey(entity.Controller) || entity.PlayOrder is < 1 ||
             entity.Enchantments.IsDefault || entity.AuraGrants.IsDefault || entity.CostModifiers.IsDefault)
             throw new ArgumentException($"实体 {entity.Id} 的标识、拥有者、控制者或进场顺序无效。");
+        if (entity.PrintedStats is { } printed && (printed.Cost < 0 || printed.Attack < 0 || printed.Health < 1))
+            throw new ArgumentException("动态印刷属性无效。");
         if (entity.Character is { } character)
             ValidateCharacter(character);
         if (entity.Weapon is { } weapon && (entity.Character is not null || weapon.Attack < 0 || weapon.Durability < 0 ||

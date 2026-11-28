@@ -163,6 +163,7 @@ public sealed partial class GameSimulator
                     ResolveEffects(new(source, playerId, target, CardsPlayedBefore: cardsPlayedBefore), effects);
                 ResolveDeaths();
                 RunTriggers(new(TriggerTiming.AfterCardPlayed, playerId, source), listeners);
+            RunTriggers(new(TriggerTiming.AfterCardPlayed, playerId, source), CaptureDeckListeners(playerId));
                 return;
             }
 
@@ -319,6 +320,8 @@ public sealed partial class GameSimulator
             RunWork(work);
             var afterDamage = _state.Entities[source].Character!;
             _state = _state.UpdateCharacter(source, afterDamage with { AttacksThisTurn = character.AttacksThisTurn + 1 });
+            if (isHero)
+                RunTriggers(new(TriggerTiming.AfterHeroAttack, player, source), CaptureListeners());
             SpendWeaponDurability(weapon, target);
             var killedMinion = _rules.Card(_state.Entities[target]).Definition.Kind == EntityKind.Minion &&
                 IsDeadOrDyingCharacter(target);
@@ -378,7 +381,7 @@ public sealed partial class GameSimulator
 
         private void ApplyDamageTarget(Stack<Work> work, EffectContext context, DamageTarget target, int damageAmount,
             EnchantStatsEffect? enchantment = null, string? excludeCardId = null,
-            bool undamagedOnly = false, MinionType? excludeMinionType = null, CardFilter? targetCardFilter = null)
+            bool undamagedOnly = false, MinionType? excludeMinionType = null, CardFilter? targetCardFilter = null, bool damagedOnly = false)
         {
             if (target is DamageTarget.AllMinions or DamageTarget.EnemyMinions or DamageTarget.AllEnemies or
                 DamageTarget.AllCharacters or DamageTarget.OtherCharacters or DamageTarget.FriendlyMinions or
@@ -401,6 +404,8 @@ public sealed partial class GameSimulator
                 };
                 if (excludeCardId is not null)
                     targets = targets.Where(id => _state.Entities[id].CardId != excludeCardId);
+                if (damagedOnly)
+                    targets = targets.Where(id => _state.Entities[id].Character is { Damage: > 0 });
                 if (undamagedOnly)
                     targets = targets.Where(id => _state.Entities[id].Character?.Damage == 0);
                 if (excludeMinionType is MinionType excludedRace)
@@ -549,7 +554,7 @@ public sealed partial class GameSimulator
                 case DamageEffect damage:
                     ApplyDamageTarget(work, context, damage.Target,
                         ModifiedEffectAmount(context, damage.Amount, damage: true), damage.Enchantment, damage.ExcludeCardId,
-                        damage.UndamagedOnly, damage.ExcludeMinionType, damage.TargetCardFilter);
+                        damage.UndamagedOnly, damage.ExcludeMinionType, damage.TargetCardFilter, damage.DamagedOnly);
                     break;
                 case DealAttackAsDamageToAllMinionsEffect:
                     var allMinions = _state.Players.Keys
@@ -583,6 +588,14 @@ public sealed partial class GameSimulator
                     if (scaled.DestroyValueSource)
                         DestroyMinion(valueTarget.Value);
                     ApplyDamageTarget(work, context, scaled.Target, scaledAmount);
+                    break;
+                case DeathrattleAttackDamageEffect deathAttack:
+                    if (context.DeathrattleAttack is > 0 and var attack)
+                        ApplyDamageTarget(work, context, deathAttack.Target, attack);
+                    break;
+                case DeathrattleAttackSummonEffect deathSummon:
+                    if (context.DeathrattleAttack is > 0 and var count)
+                        PushEffects(work, context, [.. Enumerable.Repeat<CardEffect>(new SummonEffect(deathSummon.CardId), Math.Min(count, BoardLimit))]);
                     break;
                 case AdjacentAttackDamageEffect adjacent:
                     ApplyAdjacentAttackDamage(work, context, adjacent);
@@ -692,6 +705,9 @@ public sealed partial class GameSimulator
                 case SetHeroRemainingHealthEffect setHeroHealth:
                     SetHeroRemainingHealth(context, setHeroHealth);
                     break;
+                case RefreshHeroPowerEffect:
+                    _state = _state.UpdateResources(_state.Players[context.Controller] with { HeroPowerUsesThisTurn = 0 });
+                    break;
                 case ReplaceHeroPowerEffect replaceHeroPower:
                     ReplaceHeroPower(context.Controller, context.Source, replaceHeroPower.CardId);
                     break;
@@ -766,8 +782,8 @@ public sealed partial class GameSimulator
                 case SilenceEffect silence:
                     Silence(work, context, silence);
                     break;
-                case RemoveAllStealthEffect:
-                    RemoveAllStealth();
+                case RemoveAllStealthEffect stealth:
+                    RemoveAllStealth(context, stealth);
                     break;
                 case DestroySecretsEffect destroySecrets:
                     DestroySecrets(context, destroySecrets.TargetPlayer);
@@ -817,6 +833,24 @@ public sealed partial class GameSimulator
                     break;
                 case ScheduleDormantAwakenEffect awaken:
                     ScheduleDormantAwaken(context, awaken);
+                    break;
+                case SummonSelfFromDeckEffect:
+                    if (_state.LocationOf(context.Source) == new EntityLocation(context.Controller, GameZone.Deck) &&
+                        _rules.BoardSlotCount(_state, context.Controller) < BoardLimit)
+                    {
+                        SummonExistingMinion(context.Controller, context.Source);
+                        PushSummonTriggers(work, context.Controller, context.Source);
+                    }
+                    break;
+                case SummonProgressiveMinionEffect progressive:
+                    var jadePlayer = _state.Players[context.Controller];
+                    var jadeSize = Math.Clamp(jadePlayer.JadeGolemCount + 1, 1, 30);
+                    _state = _state.UpdateResources(jadePlayer with { JadeGolemCount = jadeSize });
+                    var jadeTemplate = progressive.TemplateCardIds[jadeSize switch { < 4 => 0, < 7 => 1, < 20 => 2, _ => 3 }];
+                    var jadeTaunt = progressive.GrantTaunt ? new StatEnchantment(context.Source, null) { GrantedTag = GAME_TAG.TAUNT } : null;
+                    if (Summon(context.Controller, jadeTemplate, ResolveSummonPosition(context, SummonPlacement.Default),
+                            statsOverride: jadeTaunt, printedStats: new(Math.Min(10, jadeSize), jadeSize, jadeSize)) is EntityId jade)
+                        PushSummonTriggers(work, context.Controller, jade);
                     break;
                 case SummonEffect summon:
                     var summonOwner = summon.Recipient == CardRecipient.Controller
@@ -1113,15 +1147,15 @@ public sealed partial class GameSimulator
         }
 
         private EntityId? Summon(PlayerId player, string cardId, int? position, int? remainingHealth = null,
-            StatEnchantment? statsOverride = null)
+            StatEnchantment? statsOverride = null, PrintedStatOverride? printedStats = null)
         {
             if (_rules.BoardSlotCount(_state, player) >= BoardLimit)
                 return null;
             var id = new EntityId(_state.NextEntity);
-            var character = _rules.GetCard(cardId).CreateCharacter();
+            var character = _rules.Card(new GameEntity(id, cardId, player, player) { PrintedStats = printedStats }).CreateCharacter();
             if (remainingHealth is int remaining)
                 character = character with { Damage = Math.Max(0, character.MaximumHealth - remaining) };
-            var entity = new GameEntity(id, cardId, player, player) { Character = character };
+            var entity = new GameEntity(id, cardId, player, player) { Character = character, PrintedStats = printedStats };
             var index = position is int slot ? _rules.BoardIndex(_state, player, slot) : _state.Players[player].In(GameZone.Play).Length;
             _state = _state.AddToPlay(entity, index);
             FinishSummon(player, id, statsOverride: statsOverride);

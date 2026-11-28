@@ -34,6 +34,8 @@ public sealed record LocationState(int Health, int TurnsUntilReady = 0)
 
 public sealed record GameEntity(EntityId Id, string CardId, PlayerId Owner, PlayerId Controller)
 {
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public PrintedStatOverride? PrintedStats { get; init; }
     public string? CopiedSpellCardId { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public ImmutableArray<DeathrattleReference>? CopiedDeathrattles { get; init; }
@@ -92,3 +94,5 @@ public sealed record TemporaryCostAura(
     bool Persistent = false);
 
 public sealed record PendingAwaken(string CardId, int Remaining, MinionType? RequiredMinionType = null);
+
+public sealed record PrintedStatOverride(int Cost, int Attack, int Health);

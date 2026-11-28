@@ -16,6 +16,8 @@ public sealed record CardFilter
     public bool? IsLegendary { get; init; }
     public string? CardId { get; init; }
     public TAG_CLASS? CardClass { get; init; }
+    public uint? AllowedClassMask { get; init; }
+    public bool? HasOverload { get; init; }
     public bool? HasTaunt { get; init; }
     public bool? HasSpellDamage { get; init; }
 }
@@ -36,6 +38,7 @@ public sealed partial class GameSimulator
             (filter.MinionType is not MinionType type || Enum.IsDefined(type)) &&
             (filter.SpellSchool is not SpellSchool school || Enum.IsDefined(school)) &&
             (filter.CardClass is not TAG_CLASS cardClass || Enum.IsDefined(cardClass)) &&
+            filter.AllowedClassMask is not 0 &&
             filter.MinimumPrintedCost is not < 0 && filter.MaximumPrintedCost is not < 0 &&
             (filter.MinimumPrintedCost is not int minimum || filter.MaximumPrintedCost is not int maximum || minimum <= maximum));
 
@@ -46,10 +49,15 @@ public sealed partial class GameSimulator
         (filter.MinimumPrintedCost is not int minimum || definition.PrintedCost >= minimum) &&
         (filter.MaximumPrintedCost is not int maximum || definition.PrintedCost <= maximum) &&
         (filter.CardClass is not TAG_CLASS cardClass || (definition.ClassMask & CardMetadata.ClassBit(cardClass)) != 0) &&
+        (filter.AllowedClassMask is not uint allowed || (definition.ClassMask & allowed) != 0) &&
         (filter.CardId is null || definition.CardId == filter.CardId);
 
     private static bool MatchesCardFilter(SimulationCard card, CardFilter filter) =>
         MatchesCardFilter(card.Definition, filter) &&
+        (filter.HasOverload is not bool overload || (card.Overload > 0) == overload) &&
+        (filter.HasTaunt is not bool taunt || card.Keywords.HasFlag(CardKeywords.Taunt) == taunt) &&
+        (filter.HasSpellDamage is not bool power || (card.SpellDamage > 0 || card.BothPlayersSpellDamage > 0 ||
+            PlayReqTags.Has(card.RequirementTagMask, (int)GAME_TAG.SPELLPOWER)) == power) &&
         (filter.HasBattlecry is not bool battlecry ||
             (PlayReqTags.Has(card.RequirementTagMask, (int)GAME_TAG.BATTLECRY) ||
                 (card.Definition.Kind == EntityKind.Minion && (!card.OnPlay.IsEmpty || card.ChooseAfterPlay is not null))) == battlecry) &&
@@ -59,7 +67,7 @@ public sealed partial class GameSimulator
             PlayReqTags.Has(card.RequirementTagMask, (int)Silverfish.Domain.Client.GAME_TAG.RARITY) == legendary);
 
     private bool MatchesEntityFilter(GameEntity entity, CardFilter filter) =>
-        MatchesCardFilter(Card(entity), filter) &&
+        MatchesCardFilter(Card(entity), filter with { HasTaunt = null, HasSpellDamage = null }) &&
         (filter.HasTaunt is not bool taunt || IsTaunt(entity) == taunt) &&
         (filter.HasSpellDamage is not bool power ||
             ((!entity.Silenced && (Card(entity).SpellDamage > 0 || Card(entity).BothPlayersSpellDamage > 0)) ||

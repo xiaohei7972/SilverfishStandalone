@@ -96,9 +96,9 @@ public sealed partial class GameSimulator
             PushSummonTriggers(work, context.Controller, defender);
         }
 
-        private void RemoveAllStealth()
+        private void RemoveAllStealth(EffectContext context, RemoveAllStealthEffect effect)
         {
-            foreach (var player in _state.Players.Values)
+            foreach (var player in _state.Players.Values.Where(player => !effect.OpponentOnly || player.Id != context.Controller))
             foreach (var id in _rules.BoardMinions(_state, player.Id))
             {
                 var entity = _state.Entities[id];

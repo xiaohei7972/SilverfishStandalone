@@ -34,7 +34,8 @@ public sealed partial class GameSimulator
                 _ => throw new InvalidOperationException("无法识别治疗目标。")
             };
 
-            var outcomes = targetIds.Select(id => HealCharacter(context, id, effect.Amount)).ToArray();
+            var outcomes = targetIds.Select(id => HealCharacter(context, id, effect.ToFullHealth
+                ? _state.Entities[id].Character?.Damage ?? 0 : effect.Amount)).ToArray();
             for (var i = outcomes.Length - 1; i >= 0; i--)
             {
                 PushOccurrence(work, outcomes[i].Overhealed);

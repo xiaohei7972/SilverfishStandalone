@@ -235,6 +235,7 @@ public sealed partial class GameSimulator
                 StatTarget.FriendlyHandAndDeck => _state.Players[context.Controller].In(GameZone.Hand)
                     .Concat(_state.Players[context.Controller].In(GameZone.Deck)),
                 StatTarget.FriendlyHand => _state.Players[context.Controller].In(GameZone.Hand),
+                StatTarget.RandomFriendlyHandMinion => PickRandomFriendlyHandMinion(context, effect.CardFilter),
                 StatTarget.OtherFriendlyMinions => _rules.BoardMinions(_state, context.Controller).Where(id => id != context.Source),
                 StatTarget.AdjacentFriendlyMinions => AdjacentMinions(context.Source),
                 StatTarget.RandomOtherFriendlyMinion => PickRandomOtherFriendlyMinion(context, effect.CardFilter),
@@ -257,7 +258,7 @@ public sealed partial class GameSimulator
                 if (effect.CardFilter is { } filter && !_rules.MatchesEntityFilter(entity, filter))
                     continue;
                 if (card.Definition.Kind == EntityKind.Minion && effect.Modifier is not null &&
-                    (zone == GameZone.Hand && effect.Target is StatTarget.Source or StatTarget.FriendlyHand ||
+                    (zone == GameZone.Hand && effect.Target is StatTarget.Source or StatTarget.FriendlyHand or StatTarget.RandomFriendlyHandMinion ||
                      zone is GameZone.Hand or GameZone.Deck && effect.Target == StatTarget.FriendlyHandAndDeck))
                 {
                     var handEnchant = new StatEnchantment(context.Source, effect.Modifier, expires)
@@ -265,7 +266,10 @@ public sealed partial class GameSimulator
                         CardId = effect.EnchantmentCardId, GrantedTag = effect.GrantedTag
                     };
                     _state = _state.UpdateEntity(entity with { Enchantments = entity.Enchantments.Add(handEnchant) });
-                    _events.Add(new(SimulationEventKind.EnchantmentApplied, context.Controller, context.Source, id));
+                    _events.Add(new(SimulationEventKind.EnchantmentApplied, context.Controller, context.Source, id)
+                    {
+                        EnchantmentCardId = effect.EnchantmentCardId
+                    });
                     continue;
                 }
                 if (zone != GameZone.Play)
@@ -321,6 +325,15 @@ public sealed partial class GameSimulator
                 .Where(id => id != context.Source && IsLivingCharacter(id) &&
                     (filter is null || MatchesCardFilter(_rules.Card(_state.Entities[id]), filter)))
                 .OrderBy(id => _state.Entities[id].PlayOrder)
+                .ToArray();
+            return candidates.Length == 0 ? [] : [candidates[ChooseIndex(candidates.Length)]];
+        }
+
+        private IEnumerable<EntityId> PickRandomFriendlyHandMinion(EffectContext context, CardFilter? filter)
+        {
+            var candidates = _state.Players[context.Controller].In(GameZone.Hand)
+                .Where(id => _rules.Card(_state.Entities[id]).Definition.Kind == EntityKind.Minion &&
+                    (filter is null || _rules.MatchesEntityFilter(_state.Entities[id], filter)))
                 .ToArray();
             return candidates.Length == 0 ? [] : [candidates[ChooseIndex(candidates.Length)]];
         }

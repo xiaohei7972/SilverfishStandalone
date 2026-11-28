@@ -137,7 +137,9 @@ CI 会检查所有独立 Sim 的四行注释。可用 `python tools/sim_comments
 
 新建离线对局时，可以在换牌完成后的首回合输入中设置 `"resolveStartOfGame": true`，结算玛克扎尔王子等开局效果。
 
-下一个顺序扩展包是龙争虎斗加基森（`0025-龙争虎斗加基森`，GANGS）。
+龙争虎斗加基森（`0025-龙争虎斗加基森`，GANGS）开发中：构建 `256589` 已盘点 **132 张可收集牌 + 106 个非收集条目**。本增量共有 **104 / 132** 张可收集牌带注册规则（包含基线原有 2 张），但 C# 尚未编译或运行验证，不能视为完整覆盖。详见 [开发状态](docs/GANGS_DEVELOPMENT_STATUS.md) 和 [DBF 覆盖清单](docs/gadgetzan-coverage.tsv)。
+
+当前仍需完成 GANGS；其后顺序扩展包为勇闯安戈洛（UNG，`0027-勇闯安戈洛`）。
 
 拼点记录双方揭示的实体。皇家雷象获胜时沿用揭示的实体 ID 抽牌。发现可在抉择分支或战吼中开启，存档保留候选、当前轮次和后续触发。玩家状态记录本局英雄技能使用次数、施放法术次数、各随从种族的召唤次数、弃牌历史与克苏恩强化。自动施法选中效果待实现的卡牌时，回放记录 `automaticSpellEffectPending`。[拼点公告](https://hearthstone.blizzard.com/en-gb/news/19843154/the-grand-tournament-the-joust-8-11-2015) · [发现公告](https://hearthstone.blizzard.com/en-gb/news/19940884) · [克苏恩机制公告](https://hearthstone.blizzard.com/en-us/news/20058061/heed)
 

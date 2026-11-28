@@ -22,7 +22,7 @@ public enum RandomDamageMode { Sequential, DistinctBatch }
 public enum ManaOperation { GainTemporary, GainEmpty, GainFilled, Refresh, Destroy }
 public enum ManaRecipient { Controller, Opponent, BothPlayers }
 public enum SummonPlacement { Default, Rightmost, LeftOfSource, RightOfSource }
-public enum StatTarget { Selected, Source, TriggerSubject, FriendlyMinions, OtherFriendlyMinions, AdjacentFriendlyMinions, RandomOtherFriendlyMinion, AllMinions, FriendlyHero, EnemyMinions, FriendlyHandAndDeck, FriendlyHand }
+public enum StatTarget { Selected, Source, TriggerSubject, FriendlyMinions, OtherFriendlyMinions, AdjacentFriendlyMinions, RandomOtherFriendlyMinion, AllMinions, FriendlyHero, EnemyMinions, FriendlyHandAndDeck, FriendlyHand, RandomFriendlyHandMinion }
 public enum StatScaleSource { CardsPlayedBeforeThis, FriendlyHandCount, EquippedWeaponAttack, EnemyDeathrattleMinions, FriendlyMinions, EnemyMinions }
 public enum DynamicStatMode { AttackEqualsHealth, SwapAttackAndHealth, DoubleAttack }
 public enum DynamicDrawMode { DamagedFriendlyCharacters, MatchOpponentHandSize }
@@ -79,7 +79,7 @@ public enum TriggerTiming
     BeforeSpellResolved, AfterSpellResolved, MinionDied, Damage, CardDrawn, HeroAttacking, WeaponDestroyed, AfterHeroPowerUsed,
     SpellCounterWindow, SpellTargetWindow, AttackProposed, FatalDamageWindow, AfterMinionPlayed, CardDiscarded,
     Overkill, HonorableKill, Overheal, WhenCardPlayed, AfterCardPlayed, Healed, SecretRevealed, TargetedBySpell, ArmorGained,
-    WeaponEquipped, AfterAttack
+    WeaponEquipped, AfterAttack, AfterHeroAttack
 }
 
 public enum TriggerRelation { Friendly, Opponent, Any }
@@ -117,6 +117,8 @@ public sealed record CardTrigger(TriggerTiming Timing, TriggerRelation Relation,
 [JsonDerivedType(typeof(EventAmountDamageEffect), "eventAmountDamage")]
 [JsonDerivedType(typeof(SplashDamageEffect), "splashDamage")]
 [JsonDerivedType(typeof(ScaledDamageEffect), "scaledDamage")]
+[JsonDerivedType(typeof(DeathrattleAttackDamageEffect), "deathrattleAttackDamage")]
+[JsonDerivedType(typeof(DeathrattleAttackSummonEffect), "deathrattleAttackSummon")]
 [JsonDerivedType(typeof(AdjacentAttackDamageEffect), "adjacentAttackDamage")]
 [JsonDerivedType(typeof(DrawEffect), "draw")]
 [JsonDerivedType(typeof(DynamicDrawEffect), "dynamicDraw")]
@@ -174,6 +176,8 @@ public sealed record CardTrigger(TriggerTiming Timing, TriggerRelation Relation,
 [JsonDerivedType(typeof(ShuffleMinionIntoDeckEffect), "shuffleMinionIntoDeck")]
 [JsonDerivedType(typeof(MimironCombineEffect), "mimironCombine")]
 [JsonDerivedType(typeof(ScheduleDormantAwakenEffect), "scheduleDormantAwaken")]
+[JsonDerivedType(typeof(SummonProgressiveMinionEffect), "summonProgressiveMinion")]
+[JsonDerivedType(typeof(SummonSelfFromDeckEffect), "summonSelfFromDeck")]
 [JsonDerivedType(typeof(SummonEffect), "summon")]
 [JsonDerivedType(typeof(SummonPerEnemyMinionEffect), "summonPerEnemyMinion")]
 [JsonDerivedType(typeof(SwapSelfWithRandomHandMinionEffect), "swapSelfWithRandomHandMinion")]
@@ -233,6 +237,7 @@ public sealed record CardTrigger(TriggerTiming Timing, TriggerRelation Relation,
 [JsonDerivedType(typeof(DestroySecretsAndBuffEffect), "destroySecretsAndBuff")]
 [JsonDerivedType(typeof(HealPerEnemyMinionEffect), "healPerEnemyMinion")]
 [JsonDerivedType(typeof(RefreshAttackEffect), "refreshAttack")]
+[JsonDerivedType(typeof(RefreshHeroPowerEffect), "refreshHeroPower")]
 [JsonDerivedType(typeof(RewardSpellCastsThisTurnEffect), "rewardSpellCastsThisTurn")]
 [JsonDerivedType(typeof(UpgradeHeroPowerEffect), "upgradeHeroPower")]
 [JsonDerivedType(typeof(ReturnDiscardedCardsEffect), "returnDiscardedCards")]
@@ -253,6 +258,7 @@ public sealed record DamageEffect(DamageTarget Target, int Amount) : CardEffect
     public string? ExcludeCardId { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public bool UndamagedOnly { get; init; }
+    public bool DamagedOnly { get; init; }
     public MinionType? ExcludeMinionType { get; init; }
     public CardFilter? TargetCardFilter { get; init; }
 }
@@ -264,6 +270,8 @@ public sealed record ScaledDamageEffect(
     [property: JsonRequired] CharacterMetric Metric,
     [property: JsonRequired] DamageTarget Target,
     bool DestroyValueSource = false) : CardEffect;
+public sealed record DeathrattleAttackDamageEffect(DamageTarget Target) : CardEffect;
+public sealed record DeathrattleAttackSummonEffect(string CardId) : CardEffect;
 public sealed record AdjacentAttackDamageEffect(EffectTarget Target = EffectTarget.Selected) : CardEffect;
 public sealed record DrawEffect(int Count, CardRecipient Recipient = CardRecipient.Controller,
     int CostDelta = 0, string? EnchantmentCardId = null) : CardEffect
@@ -376,7 +384,10 @@ public sealed record SummonDiscardedMinionEffect : CardEffect;
 public sealed record GainArmorEffect(int Amount) : CardEffect;
 public sealed record HealFriendlyHeroEffect(int Amount) : CardEffect;
 /// <summary>Restores character Health; healing past full Health can trigger Overheal.</summary>
-public sealed record HealEffect(HealTarget Target, int Amount) : CardEffect;
+public sealed record HealEffect(HealTarget Target, int Amount) : CardEffect
+{
+    public bool ToFullHealth { get; init; }
+}
 public sealed record SetHeroRemainingHealthEffect(int Health = 15, EffectTarget Target = EffectTarget.Selected) : CardEffect;
 public sealed record ReplaceHeroPowerEffect([property: JsonRequired] string CardId) : CardEffect;
 public sealed record ReplaceHeroEffect(
@@ -437,7 +448,7 @@ public sealed record DrainDivineShieldsBuffEffect(
     string? EnchantmentCardId = null) : CardEffect;
 public sealed record ConsumeAdjacentMinionsEffect(string? EnchantmentCardId = null) : CardEffect;
 public sealed record SilenceEffect(bool AllEnemyMinions = false, bool OtherFriendlyMinions = false) : CardEffect;
-public sealed record RemoveAllStealthEffect : CardEffect;
+public sealed record RemoveAllStealthEffect(bool OpponentOnly = false) : CardEffect;
 public sealed record DestroySecretsEffect(ConditionPlayer TargetPlayer = ConditionPlayer.Opponent) : CardEffect;
 public sealed record StealRandomEnemySecretEffect : CardEffect;
 public sealed record GrantRandomKeywordToOtherFriendlyMinionsEffect(ImmutableArray<GAME_TAG> Tags) : CardEffect;
@@ -450,6 +461,8 @@ public sealed record ScheduleDormantAwakenEffect(
     int RequiredDeaths,
     MinionType? RequiredMinionType = null) : CardEffect;
 /// <summary>亡语召唤沿用死亡位置，其他情况放到场上最右侧。</summary>
+public sealed record SummonProgressiveMinionEffect(ImmutableArray<string> TemplateCardIds, bool GrantTaunt = false) : CardEffect;
+public sealed record SummonSelfFromDeckEffect : CardEffect;
 public sealed record SummonEffect(string CardId, SummonPlacement Placement = SummonPlacement.Default,
     CardRecipient Recipient = CardRecipient.Controller) : CardEffect;
 public sealed record SummonPerEnemyMinionEffect([property: JsonRequired] string CardId) : CardEffect;
@@ -567,6 +580,7 @@ public sealed record DestroyMinionsAndDrawEffect : CardEffect;
 public sealed record DestroySecretsAndBuffEffect(string EnchantmentCardId) : CardEffect;
 public sealed record HealPerEnemyMinionEffect(int Amount) : CardEffect;
 public sealed record RefreshAttackEffect : CardEffect;
+public sealed record RefreshHeroPowerEffect : CardEffect;
 public sealed record RewardSpellCastsThisTurnEffect(TAG_CLASS CardClass, string EnchantmentCardId) : CardEffect;
 public sealed record HeroPowerUpgrade(string From, string To);
 public sealed record UpgradeHeroPowerEffect(ImmutableArray<HeroPowerUpgrade> Upgrades) : CardEffect;
@@ -612,6 +626,7 @@ public sealed record DiscoverCardChoice(CardFilter? Filter = null) : PlayChoiceR
     public ImmutableArray<string> Options { get; init; } = [];
     public EffectCondition? Condition { get; init; }
     public bool ReplaceHeroPower { get; init; }
+    public bool FromOpponentDeck { get; init; }
     public int CostDelta { get; init; }
     public string? EnchantmentCardId { get; init; }
     public StatModifier? Modifier { get; init; }
@@ -656,6 +671,7 @@ public record CardRules
     public ImmutableArray<CardEffect>? WhenDiscarded { get; init; }
     public ImmutableArray<CardTrigger> Triggers { get; init; } = [];
     public ImmutableArray<CardTrigger> InHandTriggers { get; init; } = [];
+    public ImmutableArray<CardTrigger> InDeckTriggers { get; init; } = [];
     public ImmutableArray<StatAura> Auras { get; init; } = [];
     public ImmutableArray<WeaponAttackAura> WeaponAuras { get; init; } = [];
     public ImmutableArray<CostAura> CostAuras { get; init; } = [];

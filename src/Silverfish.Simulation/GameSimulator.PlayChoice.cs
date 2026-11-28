@@ -20,6 +20,7 @@ public sealed partial class GameSimulator
                 card.Definition.Kind == EntityKind.Minion)) &&
             (discover.Modifier is null || IsValidModifier(discover.Modifier) && discover.Filter?.Kind == EntityKind.Minion) &&
             (!discover.HealHeroByChosenCost || !discover.ReplaceHeroPower) &&
+            (!discover.FromOpponentDeck || discover.Options.IsEmpty && !discover.ReplaceHeroPower) &&
             IsOptionalCardIdValid(discover.EnchantmentCardId) &&
             (discover.ReplaceHeroPower ? !discover.Options.IsEmpty && discover.Filter is null &&
                 discover.CostDelta == 0 && discover.Modifier is null : true) &&
@@ -109,6 +110,10 @@ public sealed partial class GameSimulator
     private ImmutableArray<string> PlayChoiceCandidates(GameState state, PlayerId player, EntityId source, PlayChoiceRule rule) => rule switch
     {
         DiscoverMinionChoice discover => DiscoverMinionCandidates(state, player, discover),
+        DiscoverCardChoice { FromOpponentDeck: true } discover => state.Players[state.OpponentOf(player)].In(GameZone.Deck)
+            .Select(id => Card(state.Entities[id]))
+            .Where(card => discover.Filter is null || MatchesCardFilter(card, discover.Filter))
+            .Select(card => card.Definition.CardId).Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal).ToImmutableArray(),
         DiscoverCardChoice { Options.IsEmpty: true } discover => DiscoverCardCandidates(state, player, discover.Filter)
             .Where(id => id != state.Entities[source].CardId).ToImmutableArray(),
         DiscoverCardChoice { ReplaceHeroPower: true } discover => discover.Options.Where(id =>
@@ -120,7 +125,8 @@ public sealed partial class GameSimulator
 
     private ImmutableArray<string> DiscoverCardCandidates(GameState state, PlayerId player, CardFilter? filter)
     {
-        var classes = Card(state.Entities[state.Players[player].Hero]).Definition.ClassMask | NeutralClass;
+        // An explicit class group replaces the normal hero-class/neutral pool.
+        var classes = filter?.AllowedClassMask ?? (Card(state.Entities[state.Players[player].Hero]).Definition.ClassMask | NeutralClass);
         return GeneratedCardCandidates(filter, classes);
     }
 

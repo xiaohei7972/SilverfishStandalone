@@ -1,0 +1,239 @@
+dbf_id	card_id	collectible	card_type	name_zh	name_en	text_zh	text_en	sim_path	sim_status	header_matches	behavior_audit
+40213	CFM_039	1	4	杂耍小鬼	Street Trickster	法术伤害+2	Spell Damage +2	0025-龙争虎斗加基森/Sim_CFM_039.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40279	CFM_060e	0	6	法力强攻	Mana Heist	攻击力提高。	Increased Attack.	0025-龙争虎斗加基森/ENCHANTMENT/Sim_CFM_060e.cs	enchantment_review_required	yes	新增附魔草稿；未编译/未运行：独立属性附魔，已接入
+40281	CFM_060	1	4	猩红法力浮龙	Red Mana Wyrm	每当你施放一个法术，便获得 +2攻击力。	Whenever you cast a spell, gain +2 Attack.	0025-龙争虎斗加基森/Sim_CFM_060.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40285	CFM_061	1	4	锦鱼人水语者	Jinyu Waterspeaker	战吼：恢复#6点生命值。过载：（1）	Battlecry: Restore #6 Health. Overload: (1)	0025-龙争虎斗加基森/Sim_CFM_061.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40286	CFM_063e	0	6	化学怪人	Kooky Chemistry	化学怪人使其攻击力和生命值互换。	Attack and Health have been swapped by Kooky Chemist.	0025-龙争虎斗加基森/ENCHANTMENT/Sim_CFM_063e.cs	enchantment_review_required	yes	新增附魔草稿；未编译/未运行：独立动态属性附魔，已接入
+40289	CFM_063	1	4	化学怪人	Kooky Chemist	战吼： 使一个随从的攻击力和生命值互换。	Battlecry: Swap the Attack and Health of a minion.	0025-龙争虎斗加基森/Sim_CFM_063.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40293	CFM_064e	0	6	体型增大	Size Increase	属性值提高。	Increased stats.	0025-龙争虎斗加基森/ENCHANTMENT/Sim_CFM_064e.cs	enchantment_review_required	yes	新增附魔草稿；未编译/未运行：独立属性附魔，已接入
+40294	CFM_064	1	4	黑金大亨	Blubber Baron	每当你召唤一个具有战吼的随从时，便使这张牌（在你手牌中时）获得+1/+1。	Whenever you summon a Battlecry minion while this_is in your hand, gain_+1/+1.	0025-龙争虎斗加基森/Sim_CFM_064.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40295	CFM_062	1	4	污手街守护者	Grimestreet Protector	嘲讽，战吼：使相邻的随从获得圣盾。	Taunt Battlecry: Give adjacent _minions Divine Shield.	0025-龙争虎斗加基森/Sim_CFM_062.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40297	CFM_065	1	5	火山药水	Volcanic Potion	对所有随从造成$2点伤害。	Deal $2 damage to all_minions.	0025-龙争虎斗加基森/Sim_CFM_065.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40299	CFM_066	1	4	暗金教侍从	Kabal Lackey	战吼： 在本回合中，你使用的下一个奥秘的法力值消耗为（1）点。	Battlecry: The next Secret you play this turn costs (1).	0025-龙争虎斗加基森/Sim_CFM_066.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40323	CFM_020	1	4	缚链者拉兹	Raza the Chained	战吼：如果你的牌库里没有相同的牌，则在本局对战中，你的英雄技能的法力值消耗为（0）点。	Battlecry: If your deck has no duplicates, your Hero Power costs (0) this game.	0025-龙争虎斗加基森/Sim_CFM_020.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：新增共用机制及单卡规则
+40324	CFM_021	1	5	冰冻药水	Freezing Potion	冻结一个敌人。	Freeze an enemy.	0025-龙争虎斗加基森/Sim_CFM_021.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40337	CFM_025	1	4	发条强盗机器人	Wind-up Burglebot	每当本随从攻击随从并存活下来时，抽一张牌。	Whenever this attacks a minion and survives, draw_a card.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+40339	CFM_026	1	5	军备宝箱	Hidden Cache	奥秘：在你的对手使用一张随从牌后，随机使你手牌中的一张随从牌获得+2/+2。	Secret: After your opponent plays a minion, give a random minion in your hand +2/+2.	0025-龙争虎斗加基森/Sim_CFM_026.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40344	CFM_067	1	4	猢狲医者	Hozen Healer	战吼：为一个随从恢复所有生命值。	Battlecry: Restore a minion to full Health.	0025-龙争虎斗加基森/Sim_CFM_067.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：新增共用机制及单卡规则
+40364	CFM_300	1	4	公辩律师	Public Defender	嘲讽	Taunt	0025-龙争虎斗加基森/Sim_CFM_300.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：仅印刷属性/关键字；无额外规则
+40371	CFM_305	1	5	风驰电掣	Smuggler's Run	使你手牌中的所有随从牌获得+1/+1。	Give all minions in your hand +1/+1.	0025-龙争虎斗加基森/Sim_CFM_305.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40372	CFM_602	1	5	青玉护符	Jade Idol	抉择：召唤一个{0}的青玉魔像；或者将该牌的三张复制洗入你的牌库。@抉择：召唤一个青玉魔像；或者将该牌的三张复制洗入你的 牌库。	Choose One - Summon a{1} {0} Jade Golem; or Shuffle 3 copies of this card into your deck.@Choose One - Summon a Jade Golem; or Shuffle 3 copies of this card into your deck.	0025-龙争虎斗加基森/Sim_CFM_602.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40373	CFM_603	1	5	疯狂药水	Potion of Madness	直到回合结束，获得一个攻击力小于或等于2的敌方随从的控制权。	Gain control of an enemy minion with 2 or less Attack until end of turn.	0025-龙争虎斗加基森/Sim_CFM_603.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40375	CFM_604	1	5	强效治疗药水	Greater Healing Potion	为一个友方角色恢复#12点生命值。抽一张牌。	Restore #12 Health to a friendly character. Draw a card.	0025-龙争虎斗加基森/Sim_CFM_604.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40378	CFM_605	1	4	龙人侦测者	Drakonid Operative	战吼： 如果你的手牌中有龙牌，便发现你对手牌库中一张牌的复制。	Battlecry: If you're holding a Dragon, Discover a copy of a card in your opponent's deck.	0025-龙争虎斗加基森/Sim_CFM_605.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：新增共用机制及单卡规则
+40381	CFM_606	1	4	法力晶簇	Mana Geode	过量治疗：召唤一个2/2的水晶。	Overheal: Summon a 2/2 Crystal.	0025-龙争虎斗加基森/Sim_CFM_606.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40389	CFM_609	1	4	邪兽人噬魂魔	Fel Orc Soulfiend	在你的回合开始时，对本随从造成2点 伤害。	At the start of your turn, deal 2 damage to this_minion.	0025-龙争虎斗加基森/Sim_CFM_609.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40390	CFM_610e	0	6	噬魂暗影	Serrated Shadows	+1/+1。	+1/+1.	0025-龙争虎斗加基森/ENCHANTMENT/Sim_CFM_610e.cs	enchantment_review_required	yes	新增附魔草稿；未编译/未运行：独立属性附魔，已接入
+40391	CFM_610	1	4	魔瘾结晶者	Crystalweaver	战吼：使你的所有恶魔获得+1/+1。	Battlecry: Give your Demons +1/+1.	0025-龙争虎斗加基森/Sim_CFM_610.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40393	CFM_611	1	5	血怒药水	Bloodfury Potion	使一个随从获得+3攻击力。如果该随从是恶魔，还会获得+3生命值。	Give a minion +3 Attack. If it's a Demon, also give it +3 Health.	0025-龙争虎斗加基森/Sim_CFM_611.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40396	CFM_614e	0	6	野蛮印记	Savage Mark	+1/+1。	+1/+1.	0025-龙争虎斗加基森/ENCHANTMENT/Sim_CFM_614e.cs	enchantment_review_required	yes	新增附魔草稿；未编译/未运行：独立属性附魔，已接入
+40397	CFM_614	1	5	玉莲印记	Mark of the Lotus	使你所有的随从获得+1/+1。	Give your minions +1/+1.	0025-龙争虎斗加基森/Sim_CFM_614.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40401	CFM_616	1	5	妙手空空	Pilfered Power	每控制一个友方随从，便获得一个空的法力水晶。	Gain an empty Mana Crystal for each friendly minion.	0025-龙争虎斗加基森/Sim_CFM_616.cs	skeleton_or_unregistered	yes	待逐项核对与实现（未认定为展示专用）
+40403	CFM_617e	0	6	梦境视界	Visions of Hypnos	+2/+2。	+2/+2.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+40404	CFM_617	1	4	天神唤梦者	Celestial Dreamer	战吼：如果你控制一个攻击力大于或等于5的随从，便获得+2/+2。	Battlecry: If you control a minion with 5 or more Attack, gain +2/+2.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+40407	CFM_619	1	4	暗金教炼金师	Kabal Chemist	战吼：随机将一张药水牌置入你的手牌。	Battlecry: Add a random Potion to your hand.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+40408	CFM_621	1	4	卡扎库斯	Kazakus	战吼：如果你的牌库里没有相同的牌，则为你创建一个自定义 法术。	Battlecry: If your deck has no duplicates, _create a custom spell.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+40409	CFM_620	1	5	变形药水	Potion of Polymorph	奥秘：在你的对手使用一张随从牌后，将其变形成为1/1的绵羊。	Secret: After your opponent plays a minion, transform it into a 1/1 Sheep.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+40411	CFM_623	1	5	强能奥术飞弹	Greater Arcane Missiles	随机对敌人发射三枚飞弹，每枚飞弹造成$3点伤害。	Shoot three missiles at random enemies that deal $3 damage each.	0025-龙争虎斗加基森/Sim_CFM_623.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40416	CFM_308	1	4	遗忘之王库恩	Kun the Forgotten King	抉择：获得10点护甲值；或者复原你的法力水晶。	Choose One - Gain 10 Armor; or Refresh your Mana Crystals.	0025-龙争虎斗加基森/Sim_CFM_308.cs	registered_not_behavior_verified	yes	基线已注册；本轮未复核
+40419	CFM_310	1	5	神奇四鱼	Call in the Finishers	召唤四个1/1的鱼人。	Summon four 1/1 Murlocs.	0025-龙争虎斗加基森/Sim_CFM_310.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40422	CFM_312	1	4	青玉酋长	Jade Chieftain	战吼：召唤一个{0}的青玉魔像，使其获得嘲讽。@战吼：召唤一个青玉魔像，使其获得 嘲讽。	Battlecry: Summon a{1} {0} Jade Golem. Give it Taunt. @Battlecry: Summon a Jade Golem. Give it Taunt.	0025-龙争虎斗加基森/Sim_CFM_312.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40423	CFM_313	1	5	先到先得	Finders Keepers	发现一张具有过载的牌。 过载： （1）	Discover a card with_Overload. Overload: (1)	0025-龙争虎斗加基森/Sim_CFM_313.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：新增共用机制及单卡规则
+40425	CFM_315t	0	4	雌斑虎	Tabbycat	无卡面描述。	No card text.	0025-龙争虎斗加基森/Sim_CFM_315t.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：仅印刷属性/关键字；无额外规则
+40426	CFM_315	1	4	雄斑虎	Alleycat	战吼：召唤一个1/1的雌斑虎。	Battlecry: Summon a 1/1_Cat.	0025-龙争虎斗加基森/Sim_CFM_315.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40428	CFM_316	1	4	瘟疫鼠群	Rat Pack	亡语：召唤若干个1/1的老鼠，数量等同于本随从的攻击力。	Deathrattle: Summon a number of 1/1 Rats equal _to this minion's Attack.	0025-龙争虎斗加基森/Sim_CFM_316.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40431	CFM_626e	0	6	坚韧	Fortitude	+3生命值。	+3 Health.	0025-龙争虎斗加基森/ENCHANTMENT/Sim_CFM_626e.cs	enchantment_review_required	yes	新增附魔草稿；未编译/未运行：独立属性附魔，已接入
+40432	CFM_626	1	4	暗金教鸦人祭司	Kabal Talonpriest	战吼：使一个友方随从获得+3生命值。	Battlecry: Give a friendly minion +3 Health.	0025-龙争虎斗加基森/Sim_CFM_626.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40437	CFM_630	1	5	伪造的幸运币	Counterfeit Coin	在本回合中，获得一个法力 水晶。	Gain 1 Mana Crystal this turn only.	0025-龙争虎斗加基森/Sim_CFM_630.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40438	CFM_631	1	7	黄铜指虎	Brass Knuckles	在你的英雄攻击后，随机使你手牌中的一张随从牌获得+1/+1。	After your hero attacks, give a random minion in your hand +1/+1.	0025-龙争虎斗加基森/Sim_CFM_631.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40441	CFM_634	1	4	玉莲帮刺客	Lotus Assassin	潜行。每当本随从攻击并消灭一个随从时，便获得潜行。	Stealth. Whenever this attacks and kills a minion, gain Stealth.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+40455	CFM_707	1	5	青玉闪电	Jade Lightning	造成$3点伤害，召唤一个{0}的青玉魔像。@造成$3点伤害，召唤一个青玉魔像。	Deal $3 damage. Summon a{1} {0} Jade Golem.@Deal $3 damage. Summon a Jade Golem.	0025-龙争虎斗加基森/Sim_CFM_707.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40464	CFM_636	1	4	暗影暴怒者	Shadow Rager	潜行	Stealth	0025-龙争虎斗加基森/Sim_CFM_636.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：仅印刷属性/关键字；无额外规则
+40465	CFM_637	1	4	海盗帕奇斯	Patches the Pirate	在你使用一张海盗牌后，从你的牌库中召唤本随从。	After you play a Pirate, summon this minion from your deck.	0025-龙争虎斗加基森/Sim_CFM_637.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40468	CFM_639e	0	6	走私	Smuggling	污手街惩罚者使其获得属性值提高。	Increased stats from Grimestreet Enforcer.	0025-龙争虎斗加基森/ENCHANTMENT/Sim_CFM_639e.cs	enchantment_review_required	yes	新增附魔草稿；未编译/未运行：独立属性附魔，已接入
+40469	CFM_639	1	4	污手街惩罚者	Grimestreet Enforcer	在你的回合结束时，使你手牌中的所有随从牌获得+1/+1。	At the end of your turn, give all minions in your hand +1/+1.	0025-龙争虎斗加基森/Sim_CFM_639.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40474	CFM_321	1	4	污手街情报员	Grimestreet Informant	战吼：发现一张 猎人、圣骑士或战士卡牌。	Battlecry: Discover a Hunter, Paladin, or Warrior card.	0025-龙争虎斗加基森/Sim_CFM_321.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：新增共用机制及单卡规则
+40481	CFM_643e	0	6	走私	Smuggling	霍巴特·钩锤使其获得+1攻击力。	+1 Attack from Hobart Grapplehammer.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+40482	CFM_643	1	4	霍巴特·钩锤	Hobart Grapplehammer	战吼：如果你装备着武器，使你的手牌和牌库里的所有随从牌获得+2/+2。	Battlecry: If you have a weapon equipped, give all minions in your hand and deck +2/+2.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+40486	CFM_324	1	4	白眼大侠	White Eyes	嘲讽，亡语： 将风暴守护者洗入你的牌库。	Taunt Deathrattle: Shuffle 'The Storm Guardian' into your deck.	0025-龙争虎斗加基森/Sim_CFM_324.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40492	CFM_646	1	4	后街男巫	Backstreet Leper	亡语：对敌方英雄造成2点伤害。	Deathrattle: Deal 2 damage to the enemy hero.	0025-龙争虎斗加基森/Sim_CFM_646.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40493	CFM_647	1	4	吹箭鱼人	Blowgill Sniper	战吼：造成1点伤害。	Battlecry: Deal 1 damage.	0025-龙争虎斗加基森/Sim_CFM_647.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40494	CFM_648	1	4	犯罪高手	Big-Time Racketeer	战吼：召唤一个6/6的食人魔。	Battlecry: Summon a 6/6_Ogre.	0025-龙争虎斗加基森/Sim_CFM_648.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40495	CFM_648t	0	4	“小伙伴”	"""Little Friend"""	无卡面描述。	No card text.	0025-龙争虎斗加基森/Sim_CFM_648t.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：仅印刷属性/关键字；无额外规则
+40496	CFM_649	1	4	暗金教信使	Kabal Courier	战吼： 发现一张法师、牧师或术士卡牌。	Battlecry: Discover a Mage, Priest, or Warlock card.	0025-龙争虎斗加基森/Sim_CFM_649.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：新增共用机制及单卡规则
+40517	CFM_094	1	5	邪火药水	Felfire Potion	对所有角色造成$5点伤害。	Deal $5 damage to all characters.	0025-龙争虎斗加基森/Sim_CFM_094.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40523	CFM_713	1	5	青玉绽放	Jade Blossom	召唤一个{0}的青玉魔像，获得一个空的法力水晶。@召唤一个青玉魔像，获得一个空的法力水晶。	Summon a{1} {0} Jade Golem. Gain an empty Mana Crystal.@Summon a Jade Golem. Gain an empty Mana Crystal.	0025-龙争虎斗加基森/Sim_CFM_713.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40527	CFM_715	1	4	青玉之灵	Jade Spirit	战吼：召唤一个{0}的青玉魔像。@战吼：召唤一个 青玉魔像。	Battlecry: Summon a{1} {0} Jade_Golem.@Battlecry: Summon a Jade_Golem.	0025-龙争虎斗加基森/Sim_CFM_715.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40529	CFM_717	1	7	青玉之爪	Jade Claws	战吼：召唤一个{0}的青玉魔像。 过载：（1）@战吼：召唤一个青玉魔像。 过载：（1）	Battlecry: Summon a{1} {0} Jade Golem. Overload: (1)@Battlecry: Summon a Jade Golem. Overload: (1)	0025-龙争虎斗加基森/Sim_CFM_717.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40530	CFM_650e	0	6	走私	Smuggling	暗鳞劫掠者使其获得+1/+1。	+1/+1 from Grimscale Chum.	0025-龙争虎斗加基森/ENCHANTMENT/Sim_CFM_650e.cs	enchantment_review_required	yes	新增附魔草稿；未编译/未运行：独立属性附魔，已接入
+40531	CFM_650	1	4	暗鳞劫掠者	Grimscale Chum	战吼：随机使你手牌中的一张鱼人牌获得+1/+1。	Battlecry: Give a random Murloc in your hand +1/+1.	0025-龙争虎斗加基森/Sim_CFM_650.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40537	CFM_750	1	4	唤魔者克鲁尔	Krul the Unshackled	战吼：如果你的牌库里没有相同的牌，则召唤你手牌中的所有 恶魔。	Battlecry: If your deck has no duplicates, summon all _Demons from your hand._	0025-龙争虎斗加基森/Sim_CFM_750.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40541	CFM_751	1	4	渊狱惩击者	Abyssal Enforcer	战吼：对所有其他角色造成3点伤害。	Battlecry: Deal 3 damage to all other characters.	0025-龙争虎斗加基森/Sim_CFM_751.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40549	CFM_095	1	4	鼬鼠挖掘工	Weasel Tunneler	亡语：将本随从洗入你对手的牌库。	Deathrattle: Shuffle this minion into your opponent's deck.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+40566	CFM_752	1	5	失窃物资	Stolen Goods	抽一张嘲讽随从牌，使其获得+2/+2。	Draw a Taunt minion. Give it +2/+2.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+40567	CFM_753	1	4	污手街供货商	Grimestreet Outfitter	战吼：&使你手牌中的所有随从牌获得+1/+1。	Battlecry:& Give all minions in your hand +1/+1.	0025-龙争虎斗加基森/Sim_CFM_753.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40568	CFM_754	1	4	污手玩具商	Grimy Gadgeteer	在你的回合结束时，随机使你手牌中的一张随从牌获得+2/+2。	At the end of your turn, give a random minion in your hand +2/+2.	0025-龙争虎斗加基森/Sim_CFM_754.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40569	CFM_755	1	4	污手街典当师	Grimestreet Pawnbroker	战吼：随机使你手牌中的一张武器牌获得+1/+1。	Battlecry: Give a random weapon in your hand +1/+1.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+40570	CFM_752e	0	6	走私	Smuggling	失窃物资使其获得+2/+2。	+2/+2 from Stolen Goods.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+40571	CFM_753e	0	6	走私	Smuggling	污手街供货商使其获得+1/+1。	+1/+1 from Grimestreet Outfitter.	0025-龙争虎斗加基森/ENCHANTMENT/Sim_CFM_753e.cs	enchantment_review_required	yes	新增附魔草稿；未编译/未运行：独立属性附魔，已接入
+40572	CFM_755e	0	6	走私	Smuggling	污手街拍卖师使其获得+1/+1。	+1/+1 from Grimestreet Pawnbroker.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+40573	CFM_754e	0	6	走私	Smuggling	污手玩具商使其获得属性值提高。	Increased stats from Grimy Gadgeteer.	0025-龙争虎斗加基森/ENCHANTMENT/Sim_CFM_754e.cs	enchantment_review_required	yes	新增附魔草稿；未编译/未运行：独立属性附魔，已接入
+40574	CFM_756	1	4	兽人铸甲师	Alley Armorsmith	嘲讽 每当本随从造成伤害时，获得等量的护甲值。	Taunt Whenever this minion deals damage, gain that much Armor.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+40577	CFM_759	1	4	海象人执法官	Meanstreet Marshal	亡语：如果本随从的攻击力大于或等于2，抽一张牌。	Deathrattle: If this minion has 2 or more Attack, draw a card.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+40583	CFM_760	1	4	暗金教水晶侍女	Kabal Crystal Runner	在本局对战中，你每使用一张奥秘牌，本牌的法力值消耗便减少（2）点。	Costs (2) less for each Secret you've played this_game.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+40587	CFM_800	1	5	战术撤离	Getaway Kodo	奥秘：当一个友方随从死亡时，将其移回你的手牌。	Secret: When a friendly minion dies, return it to your hand.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+40596	CFM_902	1	4	艾雅·黑掌	Aya Blackpaw	战吼，亡语：召唤一个{0}的青玉魔像。@战吼，亡语：召唤一个青玉魔像。	Battlecry and Deathrattle: Summon a{1} {0} Jade Golem. @ Battlecry and Deathrattle: Summon a Jade Golem.	0025-龙争虎斗加基森/Sim_CFM_902.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40598	CFM_900	1	4	无证药剂师	Unlicensed Apothecary	在你召唤一个随从后，对你的英雄造成5点伤害。	After you summon a minion, deal 5 damage to_your hero.	0025-龙争虎斗加基森/Sim_CFM_900.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40603	CFM_806	1	4	拉希奥	Wrathion	嘲讽，战吼：抽若干数量的牌，直到你抽到一张非龙牌。	Taunt. Battlecry: Draw cards until you draw one that isn't a Dragon.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+40605	CFM_807	1	4	大富翁比尔杜	Auctionmaster Beardo	在你施放一个法术后，复原你的 英雄技能。	After you cast a spell, refresh your Hero Power.	0025-龙争虎斗加基森/Sim_CFM_807.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40607	CFM_808	1	4	“鲨鱼”加佐	Genzo, the Shark	每当本随从攻击时，双方玩家抽若干数量的牌，直到拥有三张手牌。	Whenever this attacks, both players draw until they have 3 cards.	0025-龙争虎斗加基森/Sim_CFM_808.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40608	CFM_325	1	4	蹩脚海盗	Small-Time Buccaneer	如果你装备着武器，本随从拥有 +2攻击力。	Has +2 Attack while you have a weapon equipped.	0025-龙争虎斗加基森/Sim_CFM_325.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40611	CFM_809	1	4	野猪骑士塔纳利	Tanaris Hogchopper	战吼：如果你的对手没有手牌，便获得 冲锋。	Battlecry: If your opponent's hand is empty, gain Charge.	0025-龙争虎斗加基森/Sim_CFM_809.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40613	CFM_810	1	4	野猪骑士蕾瑟兰	Leatherclad Hogleader	战吼：如果你的对手拥有6张或者更多手牌，便获得冲锋。	Battlecry: If your opponent has 6 or more cards in hand, gain Charge.	0025-龙争虎斗加基森/Sim_CFM_810.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40615	CFM_811	1	5	新月视界	Lunar Visions	抽两张牌，抽到的随从牌法力值消耗减少（2）点。	Draw 2 cards. Minions drawn cost (2) less.	0025-龙争虎斗加基森/Sim_CFM_811.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40617	CFM_328	1	4	竞技推广员	Fight Promoter	战吼：如果你控制一个生命值大于或等于6的随从，抽两张牌。	Battlecry: If you control a minion with 6 or more _Health, draw two cards.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+40632	CFM_305e	0	6	走私	Smuggling	风驰电掣使其获得+1/+1。	+1/+1 from Smuggler's Run.	0025-龙争虎斗加基森/ENCHANTMENT/Sim_CFM_305e.cs	enchantment_review_required	yes	新增附魔草稿；未编译/未运行：独立属性附魔，已接入
+40634	CFM_905	1	5	三教九流	Small-Time Recruits	从你的牌库中抽三张法力值消耗为（1）的随从牌。	Draw three 1-Cost minions from your deck.	0025-龙争虎斗加基森/Sim_CFM_905.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40636	CFM_815	1	4	燃鬃·自走炮	Wickerflame Burnbristle	嘲讽 吸血。圣盾	Taunt Divine Shield Lifesteal	0025-龙争虎斗加基森/Sim_CFM_815.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：仅印刷属性/关键字；无额外规则
+40640	CFM_816e	0	6	变大	Get Big	+3/+3。	+3/+3.	0025-龙争虎斗加基森/ENCHANTMENT/Sim_CFM_816e.cs	enchantment_review_required	yes	新增附魔草稿；未编译/未运行：独立属性附魔，已接入
+40641	CFM_816	1	4	兔妖教头	Virmen Sensei	战吼：使一个友方野兽获得+3/+3。	Battlecry: Give a friendly Beast +3/+3.	0025-龙争虎斗加基森/Sim_CFM_816.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40678	CFM_333	1	4	金手指纳克斯	Knuckles	在纳克斯攻击一名随从后，还会命中敌方英雄。	After this attacks a minion, it also hits the enemy hero.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+40679	CFM_334	1	5	走私货物	Smuggler's Crate	随机使你手牌中的一张野兽牌获得+2/+2。	Give a random Beast in your hand +2/+2.	0025-龙争虎斗加基森/Sim_CFM_334.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40681	CFM_336	1	4	豺狼人土枪手	Shaky Zipgunner	亡语：随机使你手牌中的一张随从牌获得+2/+2。	Deathrattle: Give a random minion in your hand +2/+2.	0025-龙争虎斗加基森/Sim_CFM_336.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40682	CFM_337t	0	4	食人鱼	Piranha	无卡面描述。	No card text.	0025-龙争虎斗加基森/Sim_CFM_337t.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：仅印刷属性/关键字；无额外规则
+40683	CFM_337	1	7	食人鱼喷枪	Piranha Launcher	在你的英雄攻击后，召唤一个1/1的食人鱼。	After your hero attacks, summon a 1/1 Piranha.	0025-龙争虎斗加基森/Sim_CFM_337.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40684	CFM_338	1	4	穴居人驯兽师	Trogg Beastrager	战吼：随机使你手牌中的一张野兽牌获得+1/+1。	Battlecry: Give a random Beast in your hand +1/+1.	0025-龙争虎斗加基森/Sim_CFM_338.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40685	CFM_338e	0	6	走私	Smuggling	穴居人驯兽师使其获得+1/+1。	+1/+1 from Trogg Beastrager.	0025-龙争虎斗加基森/ENCHANTMENT/Sim_CFM_338e.cs	enchantment_review_required	yes	新增附魔草稿；未编译/未运行：独立属性附魔，已接入
+40691	CFM_699	1	4	海魔钉刺者	Seadevil Stinger	战吼：在本回合中，你使用的下一张鱼人牌不再消耗法力值，转而消耗生命值。	Battlecry: The next Murloc you play this turn costs _Health instead of Mana.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+40693	CFM_697	1	4	玉莲帮幻术师	Lotus Illusionist	在本随从攻击英雄后，随机变形成为 法力值消耗为（6）的随从。	After this minion attacks a hero, transform it into a _random 6-Cost minion.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+40694	CFM_696	1	5	衰变	Devolve	随机将所有 敌方随从变形成为法力值消耗减少（1）点的随从。	Transform all enemy minions into random ones that cost (1) less.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+40695	CFM_694	1	4	暗影大师	Shadow Sensei	战吼：使一个潜行的随从获得+2/+2。	Battlecry: Give a Stealthed minion +2/+2.	0025-龙争虎斗加基森/Sim_CFM_694.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40696	CFM_693	1	4	加基森摆渡人	Gadgetzan Ferryman	连击：将一个友方随从移回你的手牌。	Combo: Return a friendly minion to your hand.	0025-龙争虎斗加基森/Sim_CFM_693.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40697	CFM_691	1	4	青玉游荡者	Jade Swarmer	潜行，亡语：召唤一个{0}的青玉魔像。@潜行，亡语：召唤一个青玉魔像。	Stealth Deathrattle: Summon a{1} {0} Jade Golem.@Stealth Deathrattle: Summon a Jade Golem.	0025-龙争虎斗加基森/Sim_CFM_691.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40698	CFM_690	1	5	青玉飞镖	Jade Shuriken	造成$3点伤害。 连击：召唤一个{0}的青玉魔像。@造成$3点伤害。 连击：召唤一个青玉魔像。	Deal $3 damage. Combo: Summon a{1} {0} Jade Golem.@Deal $3 damage. Combo: Summon a Jade Golem.	0025-龙争虎斗加基森/Sim_CFM_690.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40700	CFM_688	1	4	野猪骑士斯派克	Spiked Hogrider	战吼：如果有敌方随从拥有嘲讽，便获得冲锋。	Battlecry: If an enemy minion has Taunt, gain_Charge.	0025-龙争虎斗加基森/Sim_CFM_688.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40701	CFM_687	1	4	墨水大师索莉娅	Inkmaster Solia	战吼：在本回合中，如果你的牌库里没有相同的牌，你所施放的下一个法术的法力值消耗为（0）点。	Battlecry: If your deck has no duplicates, the next spell you cast this turn costs (0).	0025-龙争虎斗加基森/Sim_CFM_687.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：新增共用机制及单卡规则
+40703	CFM_685	1	4	唐·汉古	Don Han'Cho	战吼：随机使你手牌中的一张随从牌获得+5/+5。	Battlecry: Give a random minion in your hand +5/+5.	0025-龙争虎斗加基森/Sim_CFM_685.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40741	CFM_851	1	4	勇敢的记者	Daring Reporter	每当你的对手抽一张牌时，便获得+1/+1。	Whenever your opponent draws a card, gain +1/+1.	0025-龙争虎斗加基森/Sim_CFM_851.cs	registered_not_behavior_verified	yes	基线已注册；本轮未复核
+40742	CFM_852	1	4	玉莲帮密探	Lotus Agents	战吼：发现一张德鲁伊、潜行者或萨满祭司卡牌。	Battlecry: Discover a Druid, Rogue, or Shaman card.	0025-龙争虎斗加基森/Sim_CFM_852.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：新增共用机制及单卡规则
+40743	CFM_853	1	4	污手街走私者	Grimestreet Smuggler	战吼：随机使你手牌中的一张随从牌获得+1/+1。	Battlecry: Give a random minion in your hand +1/+1.	0025-龙争虎斗加基森/Sim_CFM_853.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40744	CFM_854	1	4	远古之树	Ancient of Blossoms	嘲讽	Taunt	0025-龙争虎斗加基森/Sim_CFM_854.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：仅印刷属性/关键字；无额外规则
+40745	CFM_855	1	4	迪菲亚清道夫	Defias Cleaner	战吼：沉默一个具有亡语的随从。	Battlecry: Silence a minion with Deathrattle.	0025-龙争虎斗加基森/Sim_CFM_855.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40762	CFM_020e	0	6	拉兹强化	Raza Enchant	你的英雄技能的法力值消耗为（0）点。	Your Hero Power costs (0).	0025-龙争虎斗加基森/ENCHANTMENT/Sim_CFM_020e.cs	enchantment_review_required	yes	新增附魔草稿；未编译/未运行：独立费用光环附魔，已接入
+40789	CFM_694e	0	6	教导有方	Trained	+2/+2。	+2/+2.	0025-龙争虎斗加基森/ENCHANTMENT/Sim_CFM_694e.cs	enchantment_review_required	yes	新增附魔草稿；未编译/未运行：独立属性附魔，已接入
+40790	CFM_342e	0	6	劫掠之刃	Looted Blade	+4/+4。	+4/+4.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+40791	CFM_342	1	4	土地精海盗	Luckydo Buccaneer	战吼： 如果你的武器至少有3点攻击力，便获得+4/+4。	Battlecry: If your weapon has at least 3 Attack, gain +4/+4.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+40797	CFM_343	1	4	青玉巨兽	Jade Behemoth	嘲讽，战吼：召唤一个{0}的青玉魔像。@嘲讽，战吼：召唤一个青玉魔像。	Taunt Battlecry: Summon a{1} {0} Jade Golem.@Taunt Battlecry: Summon a Jade Golem.	0025-龙争虎斗加基森/Sim_CFM_343.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40803	CFM_344	1	4	飞火流星·芬杰	Finja, the Flying Star	潜行 每当本随从攻击并消灭一个随从，便从你的牌库中召唤两个鱼人。	Stealth Whenever this attacks and kills a minion, summon 2 _Murlocs from your deck.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+40839	CFM_940	1	5	盛气凌人	I Know a Guy	发现一张嘲讽随从牌。使其获得+1/+2。	Discover a Taunt minion. Give it +1/+2.	0025-龙争虎斗加基森/Sim_CFM_940.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40844	CFM_685e	0	6	走私	Smuggling	唐·汉古使其获得+5/+5。	+5/+5 from Don Han'Cho.	0025-龙争虎斗加基森/ENCHANTMENT/Sim_CFM_685e.cs	enchantment_review_required	yes	新增附魔草稿；未编译/未运行：独立属性附魔，已接入
+40846	CFM_336e	0	6	走私	Smuggling	豺狼人土枪手使其获得+2/+2。	+2/+2 from Shaky Zipgunner.	0025-龙争虎斗加基森/ENCHANTMENT/Sim_CFM_336e.cs	enchantment_review_required	yes	新增附魔草稿；未编译/未运行：独立属性附魔，已接入
+40887	CFM_651e	0	6	锋利无比	Extra Sharp	+1攻击力。	+1 Attack.	0025-龙争虎斗加基森/ENCHANTMENT/Sim_CFM_651e.cs	enchantment_review_required	yes	新增附魔草稿；未编译/未运行：独立属性附魔，已接入
+40889	CFM_651	1	4	纳迦海盗	Naga Corsair	战吼：使你的武器获得+1攻击力。	Battlecry: Give your weapon +1 Attack.	0025-龙争虎斗加基森/Sim_CFM_651.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40905	CFM_781	1	4	收集者沙库尔	Shaku, the Collector	潜行。每当本随从攻击时，&将一张另一职业的牌置入你的手牌。	Stealth Whenever this attacks,& add a card from another class to your hand.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+40906	CFM_652	1	4	二流打手	Second-Rate Bruiser	嘲讽 如果你的对手控制至少三个随从，则其法力值消耗减少（2）点。	Taunt Costs (2) less if your opponent has at least three minions.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+40911	CFM_653	1	4	重装佣兵	Hired Gun	嘲讽	Taunt	0025-龙争虎斗加基森/Sim_CFM_653.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：仅印刷属性/关键字；无额外规则
+40914	CFM_654	1	4	热心的酒保	Friendly Bartender	在你的回合结束时，为你的英雄恢复#1点生命值。	At the end of your turn, restore #1 Health to your_hero.	0025-龙争虎斗加基森/Sim_CFM_654.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40921	CFM_655	1	4	毒性污水软泥怪	Toxic Sewer Ooze	战吼：使对手的武器失去1点耐久度。	Battlecry: Remove 1 Durability from your opponent's weapon.	0025-龙争虎斗加基森/Sim_CFM_655.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40928	CFM_656	1	4	街头调查员	Streetwise Investigator	战吼：使所有敌方随从失去潜行。	Battlecry: Enemy minions lose Stealth.	0025-龙争虎斗加基森/Sim_CFM_656.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40929	CFM_657	1	4	暗金教窃歌者	Kabal Songstealer	战吼： 沉默一个随从。	Battlecry: Silence a minion.	0025-龙争虎斗加基森/Sim_CFM_657.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40931	CFM_658	1	4	后院保镖	Backroom Bouncer	每当一个友方随从死亡，便获得+1 攻击力。	Whenever a friendly minion dies, gain +1 Attack.	0025-龙争虎斗加基森/Sim_CFM_658.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40935	CFM_660	1	4	狂热铸魂者	Manic Soulcaster	战吼：选择一个友方随从，将它的一张复制洗入你的牌库。	Battlecry: Choose a friendly minion. Shuffle a copy into your deck.	0025-龙争虎斗加基森/Sim_CFM_660.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40936	CFM_661	1	5	缩小药水	Pint-Size Potion	在本回合中，使所有敌方随从获得-3攻击力。	Give all enemy minions -3 Attack this turn only.	0025-龙争虎斗加基森/Sim_CFM_661.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40938	CFM_662	1	5	龙息药水	Dragonfire Potion	对所有非龙随从造成$5点伤害。	Deal $5 damage to all minions except Dragons.	0025-龙争虎斗加基森/Sim_CFM_662.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40940	CFM_663	1	4	暗金教恶魔商贩	Kabal Trafficker	在你的回合结束时，随机将一张恶魔牌置入你的手牌。	At the end of your turn, add a random Demon to your hand.	0025-龙争虎斗加基森/Sim_CFM_663.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40949	CFM_659	1	4	加基森名媛	Gadgetzan Socialite	战吼： 恢复#2点生命值。	Battlecry: Restore #2_Health.	0025-龙争虎斗加基森/Sim_CFM_659.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40950	CFM_665	1	4	狼人欺诈者	Worgen Greaser	无卡面描述。	No card text.	0025-龙争虎斗加基森/Sim_CFM_665.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：仅印刷属性/关键字；无额外规则
+40951	CFM_666	1	4	功夫大师	Grook Fu Master	风怒	Windfury	0025-龙争虎斗加基森/Sim_CFM_666.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：仅印刷属性/关键字；无额外规则
+40952	CFM_667	1	4	爆破小队	Bomb Squad	战吼：对一个敌方随从造成5点伤害。 亡语：对你的英雄造成5点伤害。	Battlecry: Deal 5 damage to an enemy minion. Deathrattle: Deal 5 damage to your hero.	0025-龙争虎斗加基森/Sim_CFM_667.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40953	CFM_668	1	4	魅影歹徒	Doppelgangster	战吼：召唤本随从的两个复制。	Battlecry: Summon 2 copies of this minion.	0025-龙争虎斗加基森/Sim_CFM_668.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40954	CFM_669	1	4	穴居人强盗	Burgly Bully	每当你的对手施放一个法术，将一张幸运币置入你的手牌。	Whenever your opponent casts a spell, add a Coin to your hand.	0025-龙争虎斗加基森/Sim_CFM_669.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40955	CFM_670	1	4	诺格弗格市长	Mayor Noggenfogger	所有角色都会随机选择目标。	All targets are chosen randomly.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+40957	CFM_608	1	5	爆晶药水	Blastcrystal Potion	消灭一个随从，和你的一个法力水晶。	Destroy a minion and one of your Mana Crystals.	0025-龙争虎斗加基森/Sim_CFM_608.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+40960	CFM_661e	0	6	缩小	Shrunk	在本回合中-3攻击力。	-3 Attack this turn.	0025-龙争虎斗加基森/ENCHANTMENT/Sim_CFM_661e.cs	enchantment_review_required	yes	新增附魔草稿；未编译/未运行：独立属性附魔，已接入
+40987	CFM_671e	0	6	寒风凛冽	We All Scream	+2/+2。	+2/+2.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+40988	CFM_671	1	4	凛风巫师	Cryomancer	战吼：如果有敌人被冻结，便获得+2/+2。	Battlecry: If an enemy is Frozen, gain +2/+2.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+41118	CFM_341	1	4	女警萨莉	Sergeant Sally	亡语：对所有敌方随从造成等同于本随从攻击力的伤害。	Deathrattle: Deal damage equal to this minion's Attack to all enemy minions.	0025-龙争虎斗加基森/Sim_CFM_341.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+41126	CFM_335	1	4	驮运科多兽	Dispatch Kodo	战吼：造成等同于本随从攻击力的伤害。	Battlecry: Deal damage equal to this minion's Attack.	0025-龙争虎斗加基森/Sim_CFM_335.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+41127	CFM_026e	0	6	走私	Smuggling	军备宝箱使其获得+2/+2。	+2/+2 from Hidden Cache.	0025-龙争虎斗加基森/ENCHANTMENT/Sim_CFM_026e.cs	enchantment_review_required	yes	新增附魔草稿；未编译/未运行：独立属性附魔，已接入
+41408	CFM_602b	0	5	青玉秘藏	Jade Stash	将三张“青玉护符”洗入你的 牌库。	Shuffle 3 Jade Idols into your deck.	0025-龙争虎斗加基森/Sim_CFM_602b.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+41409	CFM_602a	0	5	雕琢玉像	Cut from Jade	召唤一个{0}的青玉魔像。@召唤一个青玉魔像。	Summon a{1} {0} Jade Golem.@Summon a Jade Golem.	0025-龙争虎斗加基森/Sim_CFM_602a.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+41414	CFM_716	1	5	鱼死网破	Sleep with the Fishes	对所有受伤的随从造成$3点 伤害。	Deal $3 damage to all damaged minions.	0025-龙争虎斗加基森/Sim_CFM_716.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+41526	CFM_853e	0	6	走私	Smuggling	污手街走私者使其获得+1/+1。	+1/+1 from Grimestreet Smuggler.	0025-龙争虎斗加基森/ENCHANTMENT/Sim_CFM_853e.cs	enchantment_review_required	yes	新增附魔草稿；未编译/未运行：独立属性附魔，已接入
+41528	CFM_631e	0	6	走私	Smuggling	黄铜指虎使其获得属性值提高。	Increased stats from Brass Knuckles.	0025-龙争虎斗加基森/ENCHANTMENT/Sim_CFM_631e.cs	enchantment_review_required	yes	新增附魔草稿；未编译/未运行：独立属性附魔，已接入
+41566	CFM_120	1	4	亡灵药剂师	Mistress of Mixtures	亡语：为每个英雄恢复#4点生命值。	Deathrattle: Restore #4 Health to each hero.	0025-龙争虎斗加基森/Sim_CFM_120.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+41567	CFM_790	1	4	卑劣的脏鼠	Dirty Rat	嘲讽。战吼：&使你的对手随机从手牌中召唤一个随从。	Taunt Battlecry:& Your opponent summons a random minion from their hand.	0025-龙争虎斗加基森/Sim_CFM_790.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+41577	CFM_621t	0	5	卡扎库斯药水	Kazakus Potion	{0} {1}	{0} {1}		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+41582	CFM_621t10	0	5	虚空花	Netherbloom	召唤一个2/2的恶魔。	Summon a 2/2 Demon.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+41583	CFM_621t9	0	5	暗影之油	Shadow Oil	随机将一张恶魔牌置入你的手牌。	Add a random Demon to your hand.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+41584	CFM_621t8	0	5	皇血草	Kingsblood	抽一张牌。	Draw a card.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+41586	CFM_621t6	0	5	金棘草	Goldthorn	使你的所有随从获得+2生命值。	Give your minions +2 Health.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+41587	CFM_621t5	0	5	冰盖草	Icecap	随机冻结一个敌方随从。	Freeze a random enemy minion.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+41588	CFM_621t4	0	5	邪能花	Felbloom	对所有随从造成$2点伤害。	Deal $2 damage to all minions.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+41589	CFM_621t3	0	5	石鳞鱼油	Stonescale Oil	获得4点护甲值。	Gain 4 Armor.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+41590	CFM_621t2	0	5	火焰之心	Heart of Fire	造成$3点伤害。	Deal $3 damage.	0025-龙争虎斗加基森/Sim_CFM_621t2.cs	skeleton_or_unregistered	yes	待逐项核对与实现（未认定为展示专用）
+41591	CFM_621t11	0	5	次级药水	Lesser Potion	制造一个法力值消耗为（1）的法术。	Create a 1-Cost spell.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+41592	CFM_621t12	0	5	强效药水	Greater Potion	制造一个法力值消耗为（5）的法术。	Create a 5-Cost spell.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+41593	CFM_621t13	0	5	超级药水	Superior Potion	制造一个法力值消耗为（10）的法术。	Create a 10-Cost spell.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+41603	CFM_621t14	0	5	卡扎库斯药水	Kazakus Potion	{0} {1}	{0} {1}		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+41604	CFM_621t15	0	5	卡扎库斯药水	Kazakus Potion	{0} {1}	{0} {1}		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+41605	CFM_621t16	0	5	火焰之心	Heart of Fire	造成$5点伤害。	Deal $5 damage.	0025-龙争虎斗加基森/Sim_CFM_621t16.cs	skeleton_or_unregistered	yes	待逐项核对与实现（未认定为展示专用）
+41606	CFM_621t17	0	5	石鳞鱼油	Stonescale Oil	获得7点护甲值。	Gain 7 Armor.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+41607	CFM_621t18	0	5	邪能花	Felbloom	对所有随从造成$4点伤害。	Deal $4 damage to all minions.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+41608	CFM_621t19	0	5	冰盖草	Icecap	随机冻结两个敌方随从。	Freeze 2 random enemy minions.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+41616	CFM_621t20	0	5	虚空花	Netherbloom	召唤一个5/5的恶魔。	Summon a 5/5 Demon.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+41617	CFM_621t21	0	5	神秘羊毛	Mystic Wool	随机使一个敌方随从变形成为1/1的绵羊。@随机使一个敌方随从变形。	Transform a random enemy minion into a 1/1 Sheep.@Polymorph a random enemy minion.	0025-龙争虎斗加基森/Sim_CFM_621t21.cs	skeleton_or_unregistered	yes	待逐项核对与实现（未认定为展示专用）
+41618	CFM_621t22	0	5	皇血草	Kingsblood	抽两张牌。	Draw 2 cards.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+41619	CFM_621t23	0	5	暗影之油	Shadow Oil	随机将两张恶魔牌置入你的手牌。	Add 2 random Demons to your hand.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+41620	CFM_621t24	0	5	金棘草	Goldthorn	使你的所有随从获得+4生命值。	Give your minions +4 Health.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+41621	CFM_621t25	0	5	火焰之心	Heart of Fire	造成$8点伤害。	Deal $8 damage.	0025-龙争虎斗加基森/Sim_CFM_621t25.cs	skeleton_or_unregistered	yes	待逐项核对与实现（未认定为展示专用）
+41622	CFM_621t26	0	5	石鳞鱼油	Stonescale Oil	获得10点护甲值。	Gain 10 Armor.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+41623	CFM_621t27	0	5	冰盖草	Icecap	随机冻结三个敌方随从。	Freeze 3 random enemy minions.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+41624	CFM_621t28	0	5	虚空花	Netherbloom	召唤一个8/8的恶魔。	Summon an 8/8 Demon.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+41625	CFM_621t29	0	5	神秘羊毛	Mystic Wool	使所有随从变形成为1/1的绵羊。	Transform all minions into 1/1 Sheep.	0025-龙争虎斗加基森/Sim_CFM_621t29.cs	skeleton_or_unregistered	yes	待逐项核对与实现（未认定为展示专用）
+41626	CFM_621t30	0	5	皇血草	Kingsblood	抽三张牌。	Draw 3 cards.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+41627	CFM_621t31	0	5	暗影之油	Shadow Oil	随机将三张恶魔牌置入你的手牌。	Add 3 random Demons to your hand.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+41628	CFM_621t32	0	5	金棘草	Goldthorn	使你的所有随从获得+6生命值。	Give your minions +6 Health.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+41629	CFM_621t33	0	5	邪能花	Felbloom	对所有随从造成$6点伤害。	Deal $6 damage to all minions.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+41672	CFM_334e	0	6	走私	Smuggling	走私货物使其获得+2/+2。	+2/+2 from Smuggler's Crate.	0025-龙争虎斗加基森/ENCHANTMENT/Sim_CFM_334e.cs	enchantment_review_required	yes	新增附魔草稿；未编译/未运行：独立属性附魔，已接入
+41839	CFM_316t	0	4	老鼠	Rat	无卡面描述。	No card text.	0025-龙争虎斗加基森/Sim_CFM_316t.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：仅印刷属性/关键字；无额外规则
+41840	CFM_658e	0	6	拦截	Cut Off	攻击力提高。	Increased Attack.	0025-龙争虎斗加基森/ENCHANTMENT/Sim_CFM_658e.cs	enchantment_review_required	yes	新增附魔草稿；未编译/未运行：独立属性附魔，已接入
+41841	CFM_672	1	4	郭雅夫人	Madam Goya	战吼：选择一个友方随从，召唤你牌库中的它的所有复制。	Battlecry: Choose a friendly minion. Summon any copies of it in your deck.	0025-龙争虎斗加基森/Sim_CFM_672.cs	skeleton_or_unregistered	yes	待逐项核对与实现（未认定为展示专用）
+41842	CFM_324t	0	4	风暴守护者	The Storm Guardian	嘲讽	Taunt	0025-龙争虎斗加基森/Sim_CFM_324t.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：仅印刷属性/关键字；无额外规则
+41957	CFM_687e	0	6	免费法术	Free Spell	在本回合中，你所施放的下一个法术的法力值消耗为（0）点。	The next spell you cast this turn costs (0).	0025-龙争虎斗加基森/ENCHANTMENT/Sim_CFM_687e.cs	enchantment_review_required	yes	新增附魔草稿；未编译/未运行：独立费用光环附魔，已接入
+41958	CFM_308a	0	5	遗忘护甲	Forgotten Armor	获得10点护甲值。	Gain 10 Armor.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+41959	CFM_308b	0	5	遗忘法力	Forgotten Mana	复原你的法力水晶。	Refresh your Mana Crystals.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+42053	CFM_606t	0	4	水晶	Crystal	无卡面描述。	No card text.	0025-龙争虎斗加基森/Sim_CFM_606t.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：仅印刷属性/关键字；无额外规则
+42054	CFM_851e	0	6	刨根问底	The Scoop	属性值提高。	Increased stats.	0025-龙争虎斗加基森/ENCHANTMENT/Sim_CFM_851e.cs	enchantment_review_required	yes	新增附魔草稿；未编译/未运行：独立属性附魔，已接入
+42058	CFM_621e	0	6	金棘草	Goldthorn	+2生命值。	+2 Health.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+42059	CFM_621e2	0	6	金棘草	Goldthorn	+4生命值。	+4 Health.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+42060	CFM_621e3	0	6	金棘草	Goldthorn	+6生命值。	+6 Health.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+42063	CFM_621_m2	0	4	暗金教恶魔	Kabal Demon	无卡面描述。	No card text.	0025-龙争虎斗加基森/Sim_CFM_621_m2.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：仅印刷属性/关键字；无额外规则
+42064	CFM_621_m3	0	4	暗金教恶魔	Kabal Demon	无卡面描述。	No card text.	0025-龙争虎斗加基森/Sim_CFM_621_m3.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：仅印刷属性/关键字；无额外规则
+42068	CFM_621t37	0	5	亡灵腐液	Ichor of Undeath	召唤一个在本局对战中死亡的友方随从。	Summon a friendly minion that died this game.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+42069	CFM_621t38	0	5	亡灵腐液	Ichor of Undeath	召唤两个在本局对战中死亡的友方随从。	Summon 2 friendly minions that died this game.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+42070	CFM_621t39	0	5	亡灵腐液	Ichor of Undeath	召唤三个在本局对战中死亡的友方随从。	Summon 3 friendly minions that died this game.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+42071	CFM_621_m4	0	4	暗金教恶魔	Kabal Demon	无卡面描述。	No card text.	0025-龙争虎斗加基森/Sim_CFM_621_m4.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：仅印刷属性/关键字；无额外规则
+42072	CFM_621_m5	0	4	绵羊	Sheep	无卡面描述。	No card text.	0025-龙争虎斗加基森/Sim_CFM_621_m5.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：仅印刷属性/关键字；无额外规则
+42086	CFM_611e	0	6	恶魔气息	Demonic Draught	+3攻击力。	+3 Attack.	0025-龙争虎斗加基森/ENCHANTMENT/Sim_CFM_611e.cs	enchantment_review_required	yes	新增附魔草稿；未编译/未运行：独立属性附魔，已接入
+42087	CFM_611e2	0	6	恶魔气息	Demonic Draught	+3/+3。	+3/+3.	0025-龙争虎斗加基森/ENCHANTMENT/Sim_CFM_611e2.cs	enchantment_review_required	yes	新增附魔草稿；未编译/未运行：独立属性附魔，已接入
+42098	CFM_712_t01	0	4	青玉魔像	Jade Golem	无卡面描述。	No card text.	0025-龙争虎斗加基森/Sim_CFM_712_t01.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：青玉动态模板，印刷属性由实体覆盖
+42101	CFM_712_t04	0	4	青玉魔像	Jade Golem	无卡面描述。	No card text.	0025-龙争虎斗加基森/Sim_CFM_712_t04.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：青玉动态模板，印刷属性由实体覆盖
+42104	CFM_712_t07	0	4	青玉魔像	Jade Golem	无卡面描述。	No card text.	0025-龙争虎斗加基森/Sim_CFM_712_t07.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：青玉动态模板，印刷属性由实体覆盖
+42128	CFM_712_t20	0	4	青玉魔像	Jade Golem	无卡面描述。	No card text.	0025-龙争虎斗加基森/Sim_CFM_712_t20.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：青玉动态模板，印刷属性由实体覆盖
+42146	CFM_668t	0	4	魅影歹徒	Doppelgangster	战吼：召唤本随从的两个复制。	Battlecry: Summon 2 copies of this minion.	0025-龙争虎斗加基森/Sim_CFM_668t.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+42155	CFM_603e	0	6	疯狂药水	Madness Potion	在本回合中，本随从的控制权发生了变化。	This minion has switched controllers this turn.	0025-龙争虎斗加基森/ENCHANTMENT/Sim_CFM_603e.cs	enchantment_review_required	yes	新增附魔草稿；未编译/未运行：控制权暂时变更与移除回调
+42161	CFM_699e	0	6	海魔强化	Seadevil Enchant	无卡面描述。	No card text.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+42213	CFM_668t2	0	4	魅影歹徒	Doppelgangster	战吼：召唤本随从的两个复制。	Battlecry: Summon 2 copies of this minion.	0025-龙争虎斗加基森/Sim_CFM_668t2.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：牌面 + 现有规则引擎
+42223	CFM_310t	0	4	剃鳃鱼人	Murloc Razorgill	无卡面描述。	No card text.	0025-龙争虎斗加基森/Sim_CFM_310t.cs	registered_not_behavior_verified	yes	新增规则草稿；未编译/未运行：仅印刷属性/关键字；无额外规则
+42631	CFM_643e2	0	6	走私	Smuggling	霍巴特·钩锤使其获得+1攻击力。	+1 Attack from Hobart Grapplehammer.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+42666	TB_BossRumble001hpe	0	6	走私	Smuggling	唐·汉古使其获得+2/+2	+2/+2 from Han'Cho		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+42705	CFM_325e	0	6	装备	Equipped	+2攻击力。	+2 Attack.	0025-龙争虎斗加基森/ENCHANTMENT/Sim_CFM_325e.cs	enchantment_review_required	yes	新增附魔草稿；未编译/未运行：独立属性附魔，已接入
+47214	TB_HealthAttackSwap_Ench	0	6	普崔塞德的药剂	Putricide's Potion	普崔塞德使其攻击力和生命值互换。	Attack and Health have been swapped by Putricide		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+58368	TB_BaconUps_027t	0	4	老鼠	Rat	无卡面描述。	No card text.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+75932	Story_09_FelfirePotion	0	5	邪火药水	Felfire Potion	对所有角色造成$5点伤害。	Deal $5 damage to all characters.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+75950	Story_09_BlastcrystalPotion	0	5	爆晶药水	Blastcrystal Potion	消灭一个随从，和你的一个法力水晶。	Destroy a minion and one of your Mana Crystals.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+75964	Story_09_AbyssalEnforcer	0	4	渊狱惩击者	Abyssal Enforcer	战吼：对所有其他角色造成3点伤害。	Battlecry: Deal 3 damage to all other characters.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+91173	Story_11_FreezingPotion	0	5	冰冻药水	Freezing Potion	冻结一个敌人。	Freeze an enemy.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）
+106455	CFM_940e	0	6	越发气盛	Knows Another Guy	+1/+2。	+1/+2.	0025-龙争虎斗加基森/ENCHANTMENT/Sim_CFM_940e.cs	enchantment_review_required	yes	新增附魔草稿；未编译/未运行：独立属性附魔，已接入
+123046	CFM_120_Puzzle	0	4	亡灵药剂师	Mistress of Mixtures	亡语：为每个英雄恢复#4点生命值。	Deathrattle: Restore #4 Health to each hero.		missing	not_applicable	待逐项核对与实现（未认定为展示专用）

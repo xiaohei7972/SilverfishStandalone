@@ -11,7 +11,7 @@ public sealed partial class GameSimulator
 
         private readonly record struct EffectContext(EntityId Source, PlayerId Controller,
             EntityId? Selected = null, EntityId? Subject = null, int? DeathPosition = null,
-            int CardsPlayedBefore = 0, int? EventAmount = null, string? PlayedBranch = null, CapturedMinion? CapturedMinion = null);
+            int CardsPlayedBefore = 0, int? EventAmount = null, string? PlayedBranch = null, CapturedMinion? CapturedMinion = null, int? DeathrattleAttack = null);
 
         private readonly record struct DamageSource(EntityId Id, PlayerId Controller);
 
@@ -69,6 +69,19 @@ public sealed partial class GameSimulator
                 var inHand = (entity.HandTransformRuleCardId is { } ruleId ? _rules.GetCard(ruleId) : _rules.Card(entity)).InHandTriggers;
                 for (var index = 0; index < inHand.Length; index++)
                     listeners.Add(new(new(entity.Id, index), entity.CardId, entity.Controller, long.MaxValue - 1, GameZone.Hand, inHand[index]));
+            }
+            return listeners.ToImmutable();
+        }
+
+        private ImmutableArray<Listener> CaptureDeckListeners(PlayerId controller)
+        {
+            var listeners = ImmutableArray.CreateBuilder<Listener>();
+            foreach (var id in _state.Players[controller].In(GameZone.Deck))
+            {
+                var entity = _state.Entities[id];
+                var triggers = _rules.Card(entity).InDeckTriggers;
+                for (var index = 0; index < triggers.Length; index++)
+                    listeners.Add(new(new(id, index), entity.CardId, controller, long.MaxValue, GameZone.Deck, triggers[index]));
             }
             return listeners.ToImmutable();
         }
@@ -220,7 +233,7 @@ public sealed partial class GameSimulator
                         if (trigger.Listener is { } listener)
                         {
                             if (!IsCurrent(listener) ||
-                                (listener.Trigger.Timing == TriggerTiming.HeroAttacking &&
+                                (listener.Trigger.Timing is (TriggerTiming.HeroAttacking or TriggerTiming.AfterHeroAttack) &&
                                     _state.Entities[listener.Id.Entity].Weapon is not null &&
                                     _state.Players[listener.Controller].EquippedWeapon != listener.Id.Entity) ||
                                 (listener.Trigger.Timing == TriggerTiming.SpellCounterWindow &&
@@ -260,7 +273,7 @@ public sealed partial class GameSimulator
             var entity = _state.Entities[listener.Id.Entity];
             return !entity.Silenced && _state.LocationOf(entity.Id).Zone == listener.Zone &&
                 entity.Controller == listener.Controller &&
-                (listener.Zone == GameZone.Hand || entity.PlayOrder == listener.PlayOrder) &&
+                (listener.Zone is GameZone.Hand or GameZone.Deck || entity.PlayOrder == listener.PlayOrder) &&
                 entity.CardId == listener.CardId &&
                 (entity.Weapon is not { } weapon ||
                     (_state.Players[listener.Controller].EquippedWeapon == entity.Id &&

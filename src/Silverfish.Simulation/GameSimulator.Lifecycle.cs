@@ -76,7 +76,7 @@ public sealed partial class GameSimulator
             var entity = _state.Entities[id];
             _state = _state.UpdateEntity(entity with
             {
-                CardId = cardId, Character = _rules.GetCard(cardId).CreateCharacter(), Silenced = false, Stealthed = null,
+                CardId = cardId, PrintedStats = null, Character = _rules.GetCard(cardId).CreateCharacter(), Silenced = false, Stealthed = null,
                 Enchantments = [], AuraGrants = [], CopiedDeathrattles = null
             });
             // Transform can remove the source card's aura before a later
@@ -114,6 +114,7 @@ public sealed partial class GameSimulator
             var copied = self with
             {
                 CardId = original.CardId,
+                PrintedStats = original.PrintedStats,
                 Stealthed = original.Stealthed,
                 Silenced = original.Silenced,
                 Enchantments = [.. original.Enchantments.Where(layer => layer.GrantedTag != GAME_TAG.CONTROLLER)],
@@ -302,7 +303,7 @@ public sealed partial class GameSimulator
             {
                 if (_rules.BoardSlotCount(_state, player) >= BoardLimit)
                     break;
-                if (Summon(player, death.CardId, position: null) is EntityId summoned)
+                if (Summon(player, death.CardId, position: null, printedStats: death.PrintedStats) is EntityId summoned)
                 {
                     _events.Add(new(SimulationEventKind.Resurrected, player, death.Entity, summoned));
                     PushSummonTriggers(work, player, summoned);
@@ -478,7 +479,7 @@ public sealed partial class GameSimulator
                 return;
 
             var death = candidates[ChooseIndex(candidates.Length)];
-            if (Summon(player, death.CardId, ResolveSummonPosition(context, effect.Placement)) is EntityId summoned)
+            if (Summon(player, death.CardId, ResolveSummonPosition(context, effect.Placement), printedStats: death.PrintedStats) is EntityId summoned)
             {
                 _events.Add(new(SimulationEventKind.Resurrected, player, death.Entity, summoned));
                 PushSummonTriggers(work, player, summoned);
@@ -492,7 +493,7 @@ public sealed partial class GameSimulator
                 _rules.Card(target).Definition.Kind != EntityKind.Minion)
                 return;
 
-            if (Summon(context.Controller, target.CardId, context.DeathPosition, effect.RemainingHealth) is EntityId summoned)
+            if (Summon(context.Controller, target.CardId, context.DeathPosition, effect.RemainingHealth, printedStats: target.PrintedStats) is EntityId summoned)
             {
                 _events.Add(new(SimulationEventKind.Resurrected, context.Controller, id, summoned));
                 PushSummonTriggers(work, context.Controller, summoned);
@@ -513,7 +514,7 @@ public sealed partial class GameSimulator
                 return;
             }
 
-            var targetId = (effect.Target == EffectTarget.Selected ? context.Selected : context.Subject)!.Value;
+            var targetId = (effect.Target switch { EffectTarget.Source => context.Source, EffectTarget.Selected => context.Selected, _ => context.Subject })!.Value;
             if (!IsLivingCharacter(targetId))
                 return;
 
@@ -524,6 +525,7 @@ public sealed partial class GameSimulator
             var id = new EntityId(_state.NextEntity);
             var copy = new GameEntity(id, original.CardId, player, player)
             {
+                PrintedStats = original.PrintedStats,
                 Stealthed = original.Stealthed,
                 Silenced = original.Silenced,
                 CopiedDeathrattles = original.CopiedDeathrattles,

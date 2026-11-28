@@ -64,7 +64,7 @@ public sealed partial class GameSimulator
                 (card.UnlimitedHeroAttacks && definition.Kind != EntityKind.Weapon) ||
                 card.StartOfGame.IsDefault ||
                 card.Overload < 0 || (card.Overload > 0 && definition.Kind is EntityKind.Hero or EntityKind.HeroPower) ||
-                card.Triggers.IsDefault || card.InHandTriggers.IsDefault || card.Auras.IsDefault || card.WeaponAuras.IsDefault || card.CostAuras.IsDefault || card.Choices.IsDefault ||
+                card.Triggers.IsDefault || card.InDeckTriggers.IsDefault || card.InHandTriggers.IsDefault || card.Auras.IsDefault || card.WeaponAuras.IsDefault || card.CostAuras.IsDefault || card.Choices.IsDefault ||
                 !Enum.IsDefined(card.SelfCostReduction) || (card.SelfCostReduction != SelfCostReduction.None && definition.Kind == EntityKind.Hero) ||
                 (definition.Kind is not (EntityKind.Minion or EntityKind.Weapon) && !card.Deathrattle.IsEmpty) ||
                 (definition.Kind != EntityKind.Minion && (!card.Auras.IsEmpty || card.LeavesNoCorpse || card.HealingDealsDamage || card.CannotAttack || card.AttackEqualsHealth || card.FriendlyHeroImmune || card.AllowHeroPowerTargetMinions || card.CleaveAdjacentOnAttack || card.MegaWindfury || card.AllMinionsAttackWrongEnemyChance || card.AttackPerOtherFriendlyMinionType is not null)) ||
@@ -170,6 +170,14 @@ public sealed partial class GameSimulator
                     throw new ArgumentException($"卡牌「{definition.CardId}」的触发规则无效。", nameof(cards));
                 ValidateEffects(card, trigger.Effects, timing: trigger.Timing,
                     hasInPlaySource: IsCharacter(definition.Kind));
+            }
+            foreach (var trigger in card.InDeckTriggers)
+            {
+                if (definition.Kind != EntityKind.Minion || trigger is null || trigger.Timing != TriggerTiming.AfterCardPlayed ||
+                    trigger.Relation != TriggerRelation.Friendly || trigger.Focus != TriggerFocus.EventTarget ||
+                    trigger.EntityMatch != TriggerEntityMatch.Any || !IsValidCardFilter(trigger.CardFilter) ||
+                    trigger.Effects.IsDefaultOrEmpty || trigger.Effects.Any(effect => effect is not SummonSelfFromDeckEffect))
+                    throw new ArgumentException($"卡牌「{definition.CardId}」的牌库触发规则无效。", nameof(cards));
             }
             foreach (var trigger in card.InHandTriggers)
             {
@@ -456,7 +464,14 @@ public sealed partial class GameSimulator
     private static bool CanArmSecret(GameState state, PlayerState player, string cardId) =>
         player.In(GameZone.Secret).Length < SecretLimit && !player.In(GameZone.Secret).Any(id => state.Entities[id].CardId == cardId);
 
-    private SimulationCard Card(GameEntity entity) => GetCard(entity.CardId);
+    private SimulationCard Card(GameEntity entity)
+    {
+        var card = GetCard(entity.CardId);
+        return entity.PrintedStats is { } stats ? card with
+        {
+            Definition = card.Definition with { PrintedCost = stats.Cost, PrintedAttack = stats.Attack, PrintedHealth = stats.Health }
+        } : card;
+    }
     private readonly System.Collections.Concurrent.ConcurrentDictionary<string, SimulationCard> _pending = new(StringComparer.Ordinal);
     private SimulationCard GetCard(string cardId)
     {
@@ -530,7 +545,7 @@ public sealed partial class GameSimulator
 
             var valid = effect switch
             {
-                DamageEffect damage => damage.Amount > 0 &&
+                DamageEffect damage => damage.Amount > 0 && !(damage.DamagedOnly && damage.UndamagedOnly) &&
                     (damage.ExcludeMinionType is not MinionType excludedRace || Enum.IsDefined(excludedRace)) &&
                     IsValidCardFilter(damage.TargetCardFilter) &&
                     (damage.Enchantment is null || (damage.Target == DamageTarget.Selected && damage.Enchantment.Target == StatTarget.Selected)) &&
@@ -585,6 +600,7 @@ public sealed partial class GameSimulator
                 DestroySecretsAndBuffEffect destroy => hasInPlaySource && !string.IsNullOrWhiteSpace(destroy.EnchantmentCardId),
                 HealPerEnemyMinionEffect heal => heal.Amount > 0,
                 RefreshAttackEffect => hasInPlaySource && timing == TriggerTiming.AfterAttack,
+                RefreshHeroPowerEffect => true,
                 RewardSpellCastsThisTurnEffect reward => Enum.IsDefined(reward.CardClass) && !string.IsNullOrWhiteSpace(reward.EnchantmentCardId),
                 UpgradeHeroPowerEffect upgrade => !upgrade.Upgrades.IsDefaultOrEmpty &&
                     upgrade.Upgrades.Select(item => item.From).Distinct(StringComparer.Ordinal).Count() == upgrade.Upgrades.Length &&
@@ -606,6 +622,8 @@ public sealed partial class GameSimulator
                     Enum.IsDefined(scaled.Metric) &&
                     (!scaled.DestroyValueSource || (scaled.ValueSource == ConditionCharacter.Selected && TargetsOnlyMinions(target))) &&
                     IsValidDamageTarget(scaled.Target),
+                DeathrattleAttackDamageEffect deathAttack => deathAttack.Target == DamageTarget.EnemyMinions,
+                DeathrattleAttackSummonEffect deathSummon => GetCard(deathSummon.CardId).Definition.Kind == EntityKind.Minion,
                 AdjacentAttackDamageEffect adjacent => adjacent.Target switch
                 {
                     EffectTarget.Selected => TargetsOnlyMinions(target),
@@ -831,6 +849,8 @@ public sealed partial class GameSimulator
                 ChangeManaEffect mana => mana.Amount > 0 && Enum.IsDefined(mana.Operation) && Enum.IsDefined(mana.Recipient) &&
                     (mana.OverflowCardId is null || (mana.Operation is ManaOperation.GainEmpty or ManaOperation.GainFilled &&
                         CanCreateCard(mana.OverflowCardId))),
+                SummonProgressiveMinionEffect progressive => progressive.TemplateCardIds.Length == 4 &&
+                    progressive.TemplateCardIds.All(id => GetCard(id).Definition.Kind == EntityKind.Minion),
                 SummonEffect summon => Enum.IsDefined(summon.Placement) && Enum.IsDefined(summon.Recipient) &&
                     (summon.Recipient == CardRecipient.Controller || summon.Placement is SummonPlacement.Default or SummonPlacement.Rightmost) &&
                     (summon.Placement is not (SummonPlacement.LeftOfSource or SummonPlacement.RightOfSource) || hasInPlaySource) &&
@@ -844,6 +864,7 @@ public sealed partial class GameSimulator
                     (copy.AllOtherFriendlyMinions && hasInPlaySource || (copy.Target switch
                 {
                     EffectTarget.Selected => TargetsOnlyMinions(target),
+                    EffectTarget.Source => hasInPlaySource && card.Definition.Kind == EntityKind.Minion,
                     EffectTarget.TriggerSubject => hasCharacterSubject,
                     _ => false
                 })),
@@ -905,7 +926,7 @@ public sealed partial class GameSimulator
             TriggerTiming.AfterMinionPlayed or TriggerTiming.Damage or TriggerTiming.Overkill or
             TriggerTiming.HonorableKill or TriggerTiming.Healed or TriggerTiming.Overheal or TriggerTiming.HeroAttacking or
             TriggerTiming.AttackProposed or TriggerTiming.FatalDamageWindow or TriggerTiming.SpellTargetWindow or
-            TriggerTiming.TargetedBySpell or TriggerTiming.AfterAttack;
+            TriggerTiming.TargetedBySpell or TriggerTiming.AfterAttack or TriggerTiming.AfterHeroAttack;
 
     private static bool IsOptionalCardIdValid(string? cardId) => cardId is null || !string.IsNullOrWhiteSpace(cardId);
 
